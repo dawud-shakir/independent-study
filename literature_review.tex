@@ -1,0 +1,1006 @@
+% Literature review: drafting material, not part of the paper.
+% It compiles on its own (open it in Overleaf and press Recompile), using
+% main.tex's preamble, and isn't part of main.tex's PDF. Edit this file directly.
+% Every \cite key is in references.bib, which lists the entries in the same groups.
+\documentclass[main]{subfiles}
+
+\begin{document}
+
+\clearpage
+\begingroup
+\sloppy
+\section*{Appendix: Literature review}
+
+\draftnote{Drafting material for the authors, not part of the paper. It is its own
+document, separate from \texttt{main.tex}.
+
+\textbf{To do:} literature coverage and keywords, split work, categorization.}
+
+130 papers for the survey in 7 groups (100 from 2026-11-10 and 30 added on 2026-11-22),
+plus 40 added on 2026-11-17 in 5 further groups (items 131--170, in ``Additions'' near the end),
+and 34 added on 2026-11-22 on recognizing what a dog is focused on or indicating (items 171--204, in ``Follow-up'' after them). The focus is dogs; robotics papers are
+included where they cross over with dogs. Each entry gives the citation (linked to
+the reference list, which has the DOI or page), its BibTeX key in
+\texttt{references.bib}, and a note on what it found and why it matters here.
+
+\paragraph{Tags.} \textsc{starting set}: one of the 30 papers in the team's
+\texttt{literature\_review} folder (24 PDFs, plus 4 papers cited in its AR notes)
+or in the paper's first references. A bold benchmark note means the dataset is used
+in our four benchmark tracks (\texttt{docs/benchmarks.md} in RobotDogCV). \textcolor{blue}{Blue links} after an
+entry open a free full text: the publisher's open-access version, a PubMed Central or
+arXiv copy, or the authors' own copy. They were found through OpenAlex (which includes
+Unpaywall's data) and Semantic Scholar, plus author and conference pages, and checked on
+2026-11-11. 87 of the 100 papers have one. The other 13 are pay-walled; use the DOI in the
+reference list with library access.
+
+\paragraph{How the list was built (2026-11-10).}
+\begin{itemize}
+  \item \textbf{Seeds:} the 30 starting papers, plus the papers behind the datasets
+    in our catalog and dataset review. 60 of them were in OpenAlex.
+  \item \textbf{Backward search:} every seed's reference list was taken from
+    OpenAlex, and each cited paper was counted by how many seeds cite it.
+  \item \textbf{Forward search:} the papers citing the dog--robot seeds and the dog
+    computer-vision seeds.
+  \item \textbf{Selection:} papers about dogs or dog--robot interaction were kept,
+    favouring those cited by several seeds, plus recent work that nothing cites yet.
+  \item \textbf{Checks:} the metadata is from Crossref, or from the paper itself
+    where there's no DOI. Each note is written from the paper's abstract or full text.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}lrc@{}}
+\toprule
+Group & Papers & Status \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Added 30 papers on 2026-11-22}} \\
+Dogs meeting robots and artificial agents & 19 & $\checkmark$\\
+Dogs as a model for robots, and robot dogs for people & 15$\to$17 & \\
+Working dogs, sensing and animal--computer interaction & 11$\to$13 & \\
+Dog social cognition: the cues a robot has to work with & 4$\to$7 & $\checkmark$ \\
+Dog emotion and body language & 11$\to$25 & \\
+Automated recognition of dog emotion, pain and behavior & 6$\to$12 & $\checkmark$ \\
+Datasets, by the research aim they were built for & 34$\to$37 & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Added 2026-11-17}} \\
+Barking and vocal communication & 13 & \\
+Motion and activity recognition from wearable sensors & 8 & \\
+More on dogs meeting robots and artificial agents & 7 & \\
+Gaze tracking and the gestures dogs produce & 6 & \\
+More dog vision datasets and tools & 6 & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Follow-up, 2026-11-22: what a dog is focused on or indicating}} \\
+How dogs point things out to people & 8 & \\
+Scent work: the target is smelled, not necessarily looked at & 7 & \\
+Measuring where a dog looks & 4 & $\checkmark$ \\
+Recognizing a dog's alert or signal automatically & 8 & \\
+Dogs, cameras and robots searching together & 4 & \\
+Gaze-target estimation borrowed from other species & 3 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\paragraph{Keywords and search strings.} Each group below lists its keywords, with the
+number of the group's papers that use each one, and a Boolean search string built from
+them for finding more papers (Scopus and Web of Science syntax; Google Scholar takes the
+same terms). The counts come from each paper's title, abstract and OpenAlex indexing
+keywords. Ten older papers have no abstract in OpenAlex, Crossref, Semantic Scholar or
+arXiv, so for those the counts use only the title and keywords, and may undercount. These
+terms are shared across groups (papers out of 100, and the number of the 13 groups in
+which they appear):
+dog / canine / Canis familiaris (83 papers, 12 groups); behaviour (64 papers, 11 groups); human-dog / human-animal interaction (39 papers, 9 groups); robot (36 papers, 5 groups); social (32 papers, 8 groups); dataset (26 papers, 9 groups); video (25 papers, 10 groups); communication (24 papers, 7 groups); pose (23 papers, 10 groups); emotion (21 papers, 6 groups); deep learning / machine learning (13 papers, 8 groups); facial expression (11 papers, 4 groups); benchmark (11 papers, 5 groups); welfare (9 papers, 4 groups); gaze (7 papers, 2 groups).
+
+\paragraph{Patterns worth carrying into the paper.}
+\begin{itemize}
+  \item \textbf{Dogs respond to the robot's behaviour more than its looks.} An
+    interactive, helpful agent soon draws looks and gaze alternation
+    \cite{gergely2013umo,capitain2023influence}, even jealousy \cite{abdai2025jealous}.
+    Appearance helps only partly: a puppy-scented fur cover made AIBO more
+    interesting than a toy car, but it was still no match for a puppy
+    \cite{kubinyi2004social}.
+    
+  \item \textbf{Dogs follow a robot's voice more readily than its gestures.} A robot
+    that called dogs by name got its ``sit'' commands obeyed \cite{qin2020dogsit},
+    but dogs didn't follow its pointing \cite{qin2019agency} and did worse with it
+    than with a human \cite{lakatos2014sensing}.
+  \item \textbf{On-robot perception of dogs barely exists.} One prototype adapts a
+    humanoid's behaviour to the dog's detected state \cite{paloka2025adapting}, and
+    the newest benchmark comes from a pet-robot company \cite{attarde2026k9bench}.
+    That is the gap our benchmarks address.
+  \item \textbf{Emotion labels depend on who assigns them.} People misread dog
+    emotions in context-dependent ways \cite{mariti2012stress,molinaro2025barking},
+    and single facial actions are weak indicators \cite{bremhorst2022accuracy}.
+    Datasets labelled by situation \cite{bremhorst2019differences,caeiro2017dogfacs}
+    and by web annotators (DEBIw \cite{hernandez2022debiw}, the Kaggle sets)
+    therefore measure different things. This matches our emotion-track result.
+\end{itemize}
+
+\subsection*{Dogs meeting robots and artificial agents (19)}
+Behavioural experiments on how dogs respond to robots, remote-controlled agents and robot voices. Most come from the Family Dog Project in Budapest (ELTE), which uses a remote-controlled ``Unidentified Moving Object'' (UMO) so the agent's looks and behaviour can be varied separately.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 19 papers using each): robot (14), human-robot interaction (9), owner (9), artificial agent (6), gaze (6), humanoid robot / NAO (5), animal-robot interaction (5), social behaviour (5), animacy (5), social robot (4), unidentified moving object (UMO) (4), problem-solving task (4).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{} OR \textquotedbl{}Canis familiaris\textquotedbl{}) AND (\textquotedbl{}robot*\textquotedbl{} OR \textquotedbl{}artificial agent\textquotedbl{} OR \textquotedbl{}unidentified moving object\textquotedbl{} OR \textquotedbl{}AIBO\textquotedbl{} OR \textquotedbl{}NAO\textquotedbl{}) AND (\textquotedbl{}behavio*\textquotedbl{} OR \textquotedbl{}interaction\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{0}
+\item \textbf{Kubinyi et~al.\ (2004)}~\cite{kubinyi2004social}. \emph{Social behaviour of dogs encountering AIBO, an animal-like robot in a neutral and in a feeding situation}. Behavioural Processes. \texttt{\small kubinyi2004social} \textsc{starting set}\newline
+  The first dog--robot study. 24 adult and 16 juvenile dogs met a remote-controlled car, AIBO, AIBO in a puppy-scented fur cover, or a puppy. The furry AIBO drew more responses than the car, but no robot matched the puppy.
+\item \textbf{Gergely et~al.\ (2013)}~\cite{gergely2013umo}. \emph{What Are You or Who Are You? The Emergence of Social Interaction between Dog and an Unidentified Moving Object (UMO)}. PLOS One. \texttt{\small gergely2013umo} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0072727}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3755977/}{\textcolor{blue}{PubMed Central}}\newline
+  Introduces the UMO paradigm. Within minutes, dogs facing an unsolvable food task looked longer at an interactive UMO, and alternated gaze between it and the food more, than with a mechanical one.
+\item \textbf{Lakatos et~al.\ (2014)}~\cite{lakatos2014sensing}. \emph{Sensing sociality in dogs: what may make an interactive robot social?} Animal Cognition. \texttt{\small lakatos2014sensing} \textsc{starting set}\newline
+  Dogs found hidden food less often when a robot pointed than when a human did. They read the gestures of a robot that had behaved socially toward their owner better than those of a machine-like robot.
+\item \textbf{Abdai et~al.\ (2015)}~\cite{abdai2015mislead}. \emph{An Investigation on Social Representations: Inanimate Agent Can Mislead Dogs (Canis familiaris) in a Food Choice Task}. PLOS One. \texttt{\small abdai2015mislead} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0134575}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4524664/}{\textcolor{blue}{PubMed Central}}\newline
+  After a short helpful interaction, a remote-controlled car could steer dogs to the smaller of two food portions, as humans can. A car that hadn't helped could not.
+  \draftnote{This has direct relevance, especially given this sentence in the abstract: "In the (1) Helper UMO and (2) Helper UMO Control groups the partner was an interactive remote control car that helped the dog to obtain an otherwise unreachable food."}
+\item \textbf{Gergely et~al.\ (2015)}~\cite{gergely2015contingent}. \emph{Dogs rapidly develop socially competent behaviour while interacting with a contingently responding self-propelled object}. Animal Behaviour. \texttt{\small gergely2015contingent} \textperiodcentered{} Full text: \href{http://real.mtak.hu/25980/1/2015_Gergely_etal_Animal_Behaviour.pdf}{\textcolor{blue}{author's manuscript (MTA REAL)}}\newline
+  Dogs quickly develop socially competent behaviour, such as gazing at and following, toward a self-propelled object that responds to them contingently.
+\item \textbf{Morovitz et~al.\ (2017)}~\cite{morovitz2017animal}. \emph{Animal--Robot Interaction: The Role of Human Likeness on the Success of Dog--Robot Interactions}. Proceedings of the 1st International Workshop on Vocal Interactivity in-and-between Humans, Animals and Robots (VIHAR). \texttt{\small morovitz2017animal} \textsc{starting set} \textperiodcentered{} Full text: \href{https://hrilab.tufts.edu/publications/morovitzetal17vihar.pdf}{\textcolor{blue}{author's copy (Tufts HRI Lab)}}\newline
+  14 dogs met a NAO humanoid that moved, spoke or did both. Dogs unfamiliar with the robot preferred its vocalizations to its movements.
+\item \textbf{Abdai et~al.\ (2018)}~\cite{abdai2018methods}. \emph{Methodological challenges of the use of robots in ethological research}. Animal Behavior and Cognition. \texttt{\small abdai2018methods} \textperiodcentered{} Full text: \href{https://doi.org/10.26451/abc.05.04.02.2018}{\textcolor{blue}{publisher (open access)}}\newline
+  Classifies the robots used in animal--robot studies and sets out their methodological pitfalls. A practical guide to designing dog--robot experiments.
+\item \textbf{Zamansky et~al.\ (2018)}~\cite{zamansky2018anxiety}. \emph{Effects of anxiety on canine movement in dog-robot interactions}. Animal Behavior and Cognition. \texttt{\small zamansky2018anxiety} \textperiodcentered{} Full text: \href{https://doi.org/10.26451/abc.05.04.05.2018}{\textcolor{blue}{publisher (open access)}}\newline
+  20 dogs, half diagnosed with an anxiety disorder, interacted with a robot. The anxious dogs moved significantly less, which suggests robots could be standardized stimuli for behavioural assessment.
+\item \textbf{Qin et~al.\ (2019)}~\cite{qin2019agency}. \emph{Agency in Canine-Robot Interaction: Do Dogs (Canis Familiaris) Understand Humanoid Robots Pointing Behavior?} 2019 14th ACM/IEEE International Conference on Human-Robot Interaction (HRI). \texttt{\small qin2019agency}\newline
+\draftnote{This one's abstract includes that their experiment didn't show that dogs understood pointing from humanoid robot, and that they needed to run more experiments. Probably not the moot useful paper here}
+  20 dogs did not follow a NAO humanoid's pointing. Read with Dog Sit!, dogs respond to a robot's voice more readily than to its referential gestures.
+\item \textbf{Qin et~al.\ (2020)}~\cite{qin2020dogsit}. \emph{Dog Sit! Domestic Dogs (Canis familiaris) Follow a Robot's Sit Commands}. Companion of the 2020 ACM/IEEE International Conference on Human-Robot Interaction. \texttt{\small qin2020dogsit} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3371382.3380734}{\textcolor{blue}{publisher (open access)}}\newline
+  34 dogs gazed at a NAO robot more than at a loudspeaker after it called their names, and they followed its ``sit'' commands more often.
+  \draftnote{This one does suggest that the humanoid robot was more identifiable as something to interact with than the speaker}
+\item \textbf{Kasuga and Ikeda (2020)}~\cite{kasuga2020gap}. \emph{Gap between Owner's Perceptions and Dog's Behaviors Toward the Same Physical Agents}. Proceedings of the 8th International Conference on Human-Agent Interaction. \texttt{\small kasuga2020gap} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3406499.3415068}{\textcolor{blue}{publisher (open access)}}\newline
+  Owners rated a dog-like smart speaker below NAO, Pepper and Google Home. Their dogs nonetheless showed the most social behaviour, such as rear-sniffing, toward that speaker, so owners' and dogs' views of an agent can diverge.
+\item \textbf{Abdai et~al.\ (2022)}~\cite{abdai2022memory}. \emph{Individual recognition and long-term memory of inanimate interactive agents and humans in dogs}. Animal Cognition. \texttt{\small abdai2022memory} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s10071-022-01624-6}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9652224/}{\textcolor{blue}{PubMed Central}}\newline
+  When re-tested a day to a month later, dogs gazed sooner at a UMO that had helped and played with them, but didn't approach it ahead of unfamiliar ones. They did the same with humans.
+  \draftnote{This one has a similar setup of trying to get a ball out of reach. Interestingly dogs in the study remembered the partner, human or robot, that had helped them previously, even a month later}
+\item \textbf{Shaw et~al.\ (2022)}~\cite{shaw2022bark}. \emph{Bark to the future: The welfare of domestic dogs during interaction with a positively reinforcing artificial agent}. Applied Animal Behaviour Science. \texttt{\small shaw2022bark} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.applanim.2022.105595}{\textcolor{blue}{publisher (open access)}}\newline
+  An automated device called 17 dogs by name in the owner's recorded voice and rewarded trained cues. Most dogs appeared attentive and anticipating, and their behaviour didn't differ from sessions led by the owner.
+\item \textbf{Capitain et~al.\ (2023)}~\cite{capitain2023influence}. \emph{Influence of reward and location on dogs' behaviour toward an interactive artificial agent}. Scientific Reports. \texttt{\small capitain2023influence} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-023-27930-8}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9852237/}{\textcolor{blue}{PubMed Central}}\newline
+  Dogs looked at a helpful UMO sooner with each trial, whether or not it delivered the food itself. A UMO that changed its starting place was later looked at sooner.
+\item \textbf{V{\"a}{\"a}t{\"a}j{\"a} et~al.\ (2023)}~\cite{vaataja2023delivery}. \emph{Exploring Dogs' Reactions when Encountering Delivery Robots in Urban Environment}. 26th International Academic Mindtrek Conference. \texttt{\small vaataja2023delivery} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3616961.3617805}{\textcolor{blue}{publisher (open access)}}\newline
+  An owner survey covered 212 dogs meeting sidewalk delivery robots: 61\% neutral, 8\% avoidant and 9\% hostile. About 40\% of the dogs that reacted badly didn't improve on later encounters. Base rates for how dogs meet robots outdoors.
+\item \textbf{Abdai et~al.\ (2025)}~\cite{abdai2025jealous}. \emph{Companion dogs show signs of jealous behaviour toward non-living agents}. Scientific Reports. \texttt{\small abdai2025jealous} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-025-86821-2}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11759677/}{\textcolor{blue}{PubMed Central}}\newline
+  With owners attending to a rival dog, a robot or a magazine, dogs were most jealous of the dog and moderately interested in the robot. They snapped at the robot more than at the magazine.
+\item \textbf{Abdai et~al.\ (2025)}~\cite{abdai2025timing}. \emph{Not the presence but the timing of acoustic signals influence dogs' behaviour toward an artificial agent}. Scientific Reports. \texttt{\small abdai2025timing} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-025-01880-9}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12078579/}{\textcolor{blue}{PubMed Central}}\newline
+  Sounds an agent emitted in time with its helpful actions made dogs slower to gaze at it and left their later choices at chance. The timing of sound mattered, not whether there was any.
+\item \textbf{Paloka et~al.\ (2025)}~\cite{paloka2025adapting}. \emph{Robots adapting to dogs: a new frontier?} Adjunct Proceedings of the 33rd ACM Conference on User Modeling, Adaptation and Personalization. \texttt{\small paloka2025adapting} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3708319.3733666}{\textcolor{blue}{publisher (open access)}}\newline
+  A humanoid robot detects a dog's emotional and postural state with deep learning and adapts its movements. The closest published system to on-robot dog perception.
+  \draftnote{This one is probably going to be very relevant}
+\item \textbf{Correia et~al.\ (2026)}~\cite{correia2026dogsrobots}. \emph{Of Dogs and Robots: More Than Human Interactions at Play?} Companion Proceedings of the 21st ACM/IEEE International Conference on Human-Robot Interaction. \texttt{\small correia2026dogsrobots} \textperiodcentered{} Full text: \href{https://hdl.handle.net/2318/2140392}{\textcolor{blue}{repository copy (Institutional Research Information System University of Turin)}}\newline
+  Position paper proposing playful, relational designs for humanoid robots that share a home with dogs.
+\end{enumerate}
+
+\subsection*{Dogs as a model for robots, and robot dogs for people (17)}
+Work that borrows from dogs to design robots: their training, their cooperation with people, their bond with owners and their movement. It also includes studies of how people treat dog-like robots.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 15 papers using each): robot (15), human-robot interaction (8), training (clicker, commands) (6), quadruped / legged robot (5), imitation learning (5), ethology (5), ethorobotics (4), social robot (4), companion robot / robot pet (4), robot dog / dog-like robot (4), AIBO (4), service / assistance / guide dog (3).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}service dog\textquotedbl{} OR \textquotedbl{}guide dog\textquotedbl{} OR \textquotedbl{}assistance dog\textquotedbl{}) AND (\textquotedbl{}robot*\textquotedbl{} OR \textquotedbl{}quadruped\textquotedbl{} OR \textquotedbl{}legged\textquotedbl{}) AND (\textquotedbl{}ethorobotics\textquotedbl{} OR \textquotedbl{}human-robot interaction\textquotedbl{} OR \textquotedbl{}imitation learning\textquotedbl{} OR \textquotedbl{}motion capture\textquotedbl{} OR \textquotedbl{}companion\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{19}
+\item \textbf{Kaplan et~al.\ (2002)}~\cite{kaplan2002robotic}. \emph{Robotic clicker training}. Robotics and Autonomous Systems. \texttt{\small kaplan2002robotic} \textsc{starting set} \textperiodcentered{} Full text: \href{http://www.pyoudeyer.com/kaplanOKM2002.pdf}{\textcolor{blue}{author's copy}}\newline
+  Teaches AIBO new behaviours with clicker training, the method animal trainers use. A template for owners training a pet robot.
+\item \textbf{Kerepesi et~al.\ (2006)}~\cite{kerepesi2006behavioural}. \emph{Behavioural comparison of human--animal (dog) and human--robot (AIBO) interactions}. Behavioural Processes. \texttt{\small kerepesi2006behavioural} \textsc{starting set}\newline
+  T-pattern analysis of children and adults playing with AIBO or a puppy. People broke off interaction patterns more often with AIBO.
+\item \textbf{Nguyen and Kemp (2008)}~\cite{nguyen2008bioinspired}. \emph{Bio-inspired assistive robotics: Service dogs as a model for human-robot interaction and mobile manipulation}. 2008 2nd IEEE RAS \& EMBS International Conference on Biomedical Robotics and Biomechatronics. \texttt{\small nguyen2008bioinspired} \textsc{starting set} \textperiodcentered{} Full text: \href{http://hdl.handle.net/1853/37366}{\textcolor{blue}{post-print (Georgia Tech repository)}}\newline
+  An assistive robot obeys service-dog commands guided by a laser pointer. It opens doors and drawers with towels tied to the handles, as service dogs do.
+\item \textbf{G{\'a}csi et~al.\ (2013)}~\cite{gacsi2013assistance}. \emph{Assistance dogs provide a useful behavioral model to enrich communicative skills of assistance robots}. Frontiers in Psychology. \texttt{\small gacsi2013assistance} \textperiodcentered{} Full text: \href{https://doi.org/10.3389/fpsyg.2013.00971}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3872049/}{\textcolor{blue}{PubMed Central}}\newline
+  In 32 assistance dog--owner pairs, dogs' communicative and displacement behaviours when a task failed eased owners' disappointment. Proposes those behaviours for assistance robots.
+\item \textbf{Mikl{\'o}si et~al.\ (2017)}~\cite{miklosi2017ethorobotics}. \emph{Ethorobotics: A New Approach to Human-Robot Relationship}. Frontiers in Psychology. \texttt{\small miklosi2017ethorobotics} \textperiodcentered{} Full text: \href{https://doi.org/10.3389/fpsyg.2017.00958}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC5465277/}{\textcolor{blue}{PubMed Central}}\newline
+  Argues that social robots should fill an animal-like niche, such as a dog-like one, rather than imitate humans. The theory behind ethorobotics.
+\item \textbf{Krueger et~al.\ (2021)}~\cite{krueger2021attachment}. \emph{Human--dog relationships as a working framework for exploring human--robot attachment: a multidisciplinary review}. Animal Cognition. \texttt{\small krueger2021attachment} \textperiodcentered{} Full text: \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7826496/}{\textcolor{blue}{PubMed Central}}\newline
+  A multidisciplinary review using human--dog attachment as the framework for studying human--robot attachment.
+\item \textbf{Romano et~al.\ (2019)}~\cite{romano2019review}. \emph{A review on animal--robot interaction: from bio-hybrid organisms to mixed societies}. Biological Cybernetics. \texttt{\small romano2019review} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.5167/uzh-168563}{\textcolor{blue}{repository copy (Zurich Open Repository and Archive)}}\newline
+  A broad review of animal--robot interaction across species, from bio-hybrid organisms to mixed animal--robot societies.
+\item \textbf{de Visser et~al.\ (2022)}~\cite{devisser2022designing}. \emph{Designing Man's New Best Friend: Enhancing Human-Robot Dog Interaction through Dog-Like Framing and Appearance}. Sensors. \texttt{\small devisser2022designing} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/s22031287}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8839789/}{\textcolor{blue}{PubMed Central}}\newline
+  With 29 participants, framing Aibo as a puppy increased naming, praise and interactive behaviour. Adding fur had little effect.
+\item \textbf{Nagy and Korondi (2022)}~\cite{nagy2022ethorobotical}. \emph{Deep Learning-Based Recognition and Analysis of Limb-Independent Dog Behavior for Ethorobotical Application}. IEEE Access. \texttt{\small nagy2022ethorobotical} \textperiodcentered{} Full text: \href{https://doi.org/10.1109/access.2022.3140513}{\textcolor{blue}{publisher (open access)}}\newline
+  Networks trained on motion-tracked dogs predict attention (88\%), tail wagging (82\%) and contact seeking (88\%), then drive a robot that mimics dog behaviour patterns.
+\item \textbf{Hwang et~al.\ (2024)}~\cite{hwang2024guide}. \emph{Towards Robotic Companions: Understanding Handler-Guide Dog Interactions for Informed Guide Dog Robot Design}. Proceedings of the CHI Conference on Human Factors in Computing Systems. \texttt{\small hwang2024guide} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3613904.3642181}{\textcolor{blue}{publisher (open access)}}, \href{https://arxiv.org/abs/2402.06790}{\textcolor{blue}{arXiv}}\newline
+  Interviews and observations with 23 guide-dog handlers and 5 trainers, setting requirements for legged guide-dog robots.
+\item \textbf{Klumpe et~al.\ (2025)}~\cite{klumpe2025social}. \emph{Social bonding between humans, animals, and robots: Dogs outperform AIBOs, their robotic replicas, as social companions}. PLOS One. \texttt{\small klumpe2025social} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0324312}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12132934/}{\textcolor{blue}{PubMed Central}}\newline
+  19 women spent a month each interacting with dogs and with AIBOs. Oxytocin rose with dogs and fell with AIBO, and participants reported stronger attachment to the dogs.
+\item \textbf{Peng et~al.\ (2020)}~\cite{peng2020imitating}. \emph{Learning Agile Robotic Locomotion Skills by Imitating Animals}. Robotics: Science and Systems XVI. \texttt{\small peng2020imitating} \textperiodcentered{} Full text: \href{https://doi.org/10.15607/rss.2020.xvi.064}{\textcolor{blue}{publisher (open access)}}, \href{https://arxiv.org/abs/2004.00784}{\textcolor{blue}{arXiv}}\newline
+  Reinforcement learning that imitates dog motion capture gives a quadruped robot agile gaits. It uses the dog motion capture from Zhang et al. 2018.
+\item \textbf{Wan et~al.\ (2023)}~\cite{wan2023learning}. \emph{Learning and Reusing Quadruped Robot Movement Skills from Biological Dogs for Higher-Level Tasks}. Sensors. \texttt{\small wan2023learning} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/s24010028}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10780440/}{\textcolor{blue}{PubMed Central}}\newline
+  A quadruped learns basic skills from dog motion capture, then reuses them for higher-level tasks. It transfers to the physical robot without retuning.
+\item \textbf{Kang et~al.\ (2025)}~\cite{kang2025walk}. \emph{Walk Like Dogs: Learning Steerable Imitation Controllers for Legged Robots from Unlabeled Motion Data}. arXiv:2507.00677. \texttt{\small kang2025walk} \textsc{starting set} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2507.00677}{\textcolor{blue}{arXiv}}\newline
+  Imitation learning finds gait modes in unlabelled dog motion data and lets a user steer a legged robot between them.
+\item \textbf{Zhan et~al.\ (2023)}~\cite{zhan2023tactile}. \emph{Enable Natural Tactile Interaction for Robot Dog based on Large-format Distributed Flexible Pressure Sensors}. 2023 IEEE International Conference on Robotics and Automation (ICRA). \texttt{\small zhan2023tactile} \textsc{starting set} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2303.07595}{\textcolor{blue}{arXiv}}\newline
+  A pressure-sensing skin for a robot dog. It recognizes 81 touch gestures people use with real dogs at 98.7\% accuracy, and touch eased users' anxiety more than voice.
+\item \textbf{Caluwaerts et~al.\ (2023)}~\cite{caluwaerts2023barkour}. \emph{Barkour: Benchmarking Animal-level Agility with Quadruped Robots}. arXiv:2305.14654. \texttt{\small caluwaerts2023barkour} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2305.14654}{\textcolor{blue}{arXiv}}\newline
+  Barkour: an obstacle course modelled on dog agility competitions, with time-based scoring, for benchmarking legged robots. A custom quadruped running a Transformer-based locomotion policy, distilled from specialist reinforcement-learning skills, completed the course at half the speed of a dog.
+\item \textbf{Guo et~al.\ (2023)}~\cite{guo2023touchheal}. \emph{Touch-and-Heal: Data-driven Affective Computing in Tactile Interaction with Robotic Dog}. Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies. \texttt{\small guo2023touchheal}\newline
+  26 participants touched a quadruped robot covered in flexible pressure sensors, giving 1,212 sequences of human touch gestures and dog reactions, labelled with 81 gestures and 44 reactions. A ResNet classified the gestures at 99.1\% accuracy and a Transformer predicted the robot's reaction (1-gram BLEU 0.87). In a field study, touch eased users' anxiety more than voice. Uses the same 81-gesture vocabulary as Zhan et~al.\ (2023)~\cite{zhan2023tactile}, which shares an author.
+\end{enumerate}
+
+\subsection*{Working dogs, sensing and animal--computer interaction (13)}
+Technology built around dogs: search and rescue, worn sensors, augmented reality, and the animal--computer interaction field.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 11 papers using each): automation / machine learning (5), human-dog interaction (5), augmented / virtual reality (4), wearable / inertial sensors (4), object detection (4), search and rescue (USAR) (3), working dog / detection dog / K-9 (3), handler (2), virtual dog (2), animal-computer interaction (ACI) (1), vocalization / bark (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}search and rescue\textquotedbl{} OR \textquotedbl{}working dog\textquotedbl{} OR \textquotedbl{}detection dog\textquotedbl{} OR \textquotedbl{}K-9\textquotedbl{} OR \textquotedbl{}animal-computer interaction\textquotedbl{}) AND (\textquotedbl{}sensor*\textquotedbl{} OR \textquotedbl{}wearable\textquotedbl{} OR \textquotedbl{}augmented reality\textquotedbl{} OR \textquotedbl{}robot*\textquotedbl{} OR \textquotedbl{}machine learning\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{36}
+\item \textbf{Tran et~al.\ (2010)}~\cite{tran2010canine}. \emph{Canine Assisted Robot Deployment for Urban Search and Rescue}. 2010 IEEE Safety Security and Rescue Robotics. \texttt{\small tran2010canine} \textsc{starting set}\newline
+  Search-and-rescue dogs carry small robots and release them near the casualties they find (Canine Assisted Robot Deployment).
+\item \textbf{Bozkurt et~al.\ (2014)}~\cite{bozkurt2014cyber}. \emph{Toward Cyber-Enhanced Working Dogs for Search and Rescue}. IEEE Intelligent Systems. \texttt{\small bozkurt2014cyber}\newline
+  The building blocks of cyber-enhanced working dogs. Body-worn sensors report a dog's behaviour and emotional state to the handler, and haptic and audio cues go back to the dog.
+\item \textbf{Wilchek et~al.\ (2025)}~\cite{wilchek2025khait}. \emph{KHAIT: K-9 Handler Artificial Intelligence Teaming for Collaborative Sensemaking}. Proceedings of the 30th International Conference on Intelligent User Interfaces. \texttt{\small wilchek2025khait} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3708359.3712107}{\textcolor{blue}{publisher (open access)}}, \href{https://arxiv.org/abs/2503.15524}{\textcolor{blue}{arXiv}}\newline
+  A dog-mounted AI camera with an augmented-reality headset for the handler. It cut survivor-localization time by 22\% in a real urban search-and-rescue exercise.
+\item \textbf{Hu et~al.\ (2022)}~\cite{hu2022objects}. \emph{Making Robotic Dogs Detect Objects That Real Dogs Recognize Naturally: A Pilot Study}. CONF-IRM 2022 Proceedings (International Conference on Information Resources Management). \texttt{\small hu2022objects} \textsc{starting set} \textperiodcentered{} Full text: \href{https://aisel.aisnet.org/confirm2022/18/}{\textcolor{blue}{AIS eLibrary}}\newline
+  Lightweight detectors (SqueezeDet, SSD-MobileNet) that find objects dogs like, for a robot dog's emotional-support system.
+\item \textbf{Steinke et~al.\ (2023)}~\cite{steinke2023dogwalking}. \emph{Demo: The Future of Dog Walking -- Four-Legged Robots and Augmented Reality}. 2023 IEEE 24th International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM). \texttt{\small steinke2023dogwalking} \textsc{starting set}\newline
+  A demonstration of a quadruped robot walking a dog under remote control through augmented reality.
+\item \textbf{Gerencs{\'e}r et~al.\ (2013)}~\cite{gerencser2013inertial}. \emph{Identification of Behaviour in Freely Moving Dogs (Canis familiaris) Using Inertial Sensors}. PLOS One. \texttt{\small gerencser2013inertial} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0077814}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3820959/}{\textcolor{blue}{PubMed Central}}\newline
+  Classifies the behaviour of freely moving dogs from body-worn inertial sensors. An early machine-learning study of dog behaviour from ELTE.
+\item \textbf{Mancini (2011)}~\cite{mancini2011aci}. \emph{Animal-computer interaction}. Interactions. \texttt{\small mancini2011aci} \textperiodcentered{} Full text: \href{https://oro.open.ac.uk/28857/}{\textcolor{blue}{accepted manuscript (Open Research Online)}}\newline
+  The animal--computer interaction manifesto: design technology for animals from the animal's own perspective.
+\item \textbf{Farhat et~al.\ (2024)}~\cite{farhat2024automation}. \emph{Automation in canine science: enhancing human capabilities and overcoming adoption barriers}. Frontiers in Veterinary Science. \texttt{\small farhat2024automation} \textperiodcentered{} Full text: \href{https://doi.org/10.3389/fvets.2024.1394620}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11212470/}{\textcolor{blue}{PubMed Central}}\newline
+  Reviews automation in canine science and surveys researchers on what stops them adopting it.
+\item \textbf{Abzaliev et~al.\ (2024)}~\cite{abzaliev2024bark}. \emph{Towards Dog Bark Decoding: Leveraging Human Speech Processing for Automated Bark Classification}. Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024). \texttt{\small abzaliev2024bark} \textsc{starting set} \textperiodcentered{} Full text: \href{https://aclanthology.org/2024.lrec-main.1432/}{\textcolor{blue}{ACL Anthology}}\newline
+  Speech models pretrained on human speech improve dog-bark classification: identifying the dog, breed, sex and context.
+\item \textbf{Oxley et~al.\ (2022)}~\cite{oxley2022systematic}. \emph{A Systematic Scoping Review of Human-Dog Interactions in Virtual and Augmented Reality: The Use of Virtual Dog Models and Immersive Equipment}. Frontiers in Virtual Reality. \texttt{\small oxley2022systematic} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.3389/frvir.2022.782023}{\textcolor{blue}{publisher (open access)}}\newline
+  A scoping review of human--dog interaction in virtual and augmented reality, mostly virtual dogs for fear-of-dogs therapy and bite-prevention training.
+\item \textbf{Norouzi et~al.\ (2022)}~\cite{norouzi2022virtual}. \emph{The advantages of virtual dogs over virtual people: Using augmented reality to provide social support in stressful situations}. International Journal of Human-Computer Studies. \texttt{\small norouzi2022virtual} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.ijhcs.2022.102838}{\textcolor{blue}{publisher (open access)}}\newline
+  A virtual dog in augmented reality gave people under stress more social support than a virtual human.
+\item \textbf{Hirskyj-Douglas et~al.\ (2017)}~\cite{hirskyjdouglas2017personas}. \emph{Animal Personas: Representing Dog Stakeholders in Interaction Design}. Proceedings of the 31st International BCS Human Computer Interaction Conference (HCI 2017). \texttt{\small hirskyjdouglas2017personas} \textperiodcentered{} Full text: \href{https://www.scienceopen.com/document_file/7f092a04-94c8-4671-98c9-f47a4d266d2d/ScienceOpen/001_Hirskyj-Douglas.pdf}{\textcolor{blue}{publisher (open access)}}\newline
+  Six dog personas, built from 196 owner reports of how their dogs behave and use digital media devices, for designing interactive products for dogs. Experts in animal--computer interaction rated the personas useful.
+\item \textbf{Schultz et~al.\ (2026)}~\cite{schultz2026missed}. \emph{Predicting missed alerts in detection dogs}. Scientific Reports. \texttt{\small schultz2026missed} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-026-71367-8}{\textcolor{blue}{publisher (open access)}}\newline
+  Detection dogs worked on an olfacto-treadmill with timed odour presentation. A model trained on their movement in the seconds before each odour predicted missed indications (AUC 0.81), and adding heart rate, heart-rate variability and core body temperature raised the share of misses identified from 77\% to 85\%.
+\end{enumerate}
+
+\subsection*{Dog social cognition: the cues a robot has to work with (7)}
+Foundational studies of how dogs read human gaze, pointing and attention. These are the signals dog--robot studies test.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 4 papers using each): human communicative signals (4), social cognition (3), hidden food / object choice (2), pointing (1), gaze / gaze following (1), attention / attentional state (1), domestication (1), wolf (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}Canis familiaris\textquotedbl{}) AND (\textquotedbl{}pointing\textquotedbl{} OR \textquotedbl{}gaze following\textquotedbl{} OR \textquotedbl{}attention\textquotedbl{} OR \textquotedbl{}communicative cues\textquotedbl{} OR \textquotedbl{}ostensive\textquotedbl{}) AND (\textquotedbl{}social cognition\textquotedbl{} OR \textquotedbl{}domestication\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{49}
+\item \textbf{Hare et~al.\ (2002)}~\cite{hare2002domestication}. \emph{The Domestication of Social Cognition in Dogs}. Science. \texttt{\small hare2002domestication} \textperiodcentered{} Full text: \href{https://escholarship.org/uc/item/3cz975nj}{\textcolor{blue}{repository copy (eScholarship)}}\newline
+  Dogs, even young puppies, use human pointing and gaze to find food, while wolves raised by humans don't. Evidence that these skills came from domestication.
+
+  Not that much relevance, aside from stating that domesticated dogs listen to humans better.
+  
+\item \textbf{Mikl{\'o}si et~al.\ (2003)}~\cite{miklosi2003wolves}. \emph{A Simple Reason for a Big Difference}. Current Biology. \texttt{\small miklosi2003wolves} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/s0960-9822(03)00263-x}{\textcolor{blue}{publisher (open access)}}, \href{https://animalstudiesrepository.org/comski/12}{\textcolor{blue}{repository copy (WBI Studies Repository)}}\newline
+  Faced with an unsolvable task, dogs look back at a human and wolves don't. UMO studies measure exactly this look.
+
+  May be relevant as background information for pointing out how dogs find human-like features reliable.
+
+  
+\item \textbf{Vir{\'a}nyi et~al.\ (2004)}~\cite{viranyi2004attention}. \emph{Dogs respond appropriately to cues of humans' attentional focus}. Behavioural Processes. \texttt{\small viranyi2004attention}\newline
+  Dogs adjust their begging and their response to commands to whether a person is paying attention to them.
+
+Much like the previous entry, but this paper mainly supports the fact that dogs tend to follow commands from humans they can visibly see tending to them. Could be relevant in the case we want the robot actor to directly face/refer to the dog when having both interact with each other.
+  
+\item \textbf{T{\'e}gl{\'a}s et~al.\ (2012)}~\cite{teglas2012gaze}. \emph{Dogs' Gaze Following Is Tuned to Human Communicative Signals}. Current Biology. \texttt{\small teglas2012gaze} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.cub.2011.12.018}{\textcolor{blue}{publisher (open access)}}\newline
+  Eye tracking shows that dogs follow a person's gaze to an object only after communicative cues, such as eye contact or speech directed at the dog.
+
+This study could be relevant if we somehow visually display the gaze of a "robot" changing, but otherwise it doesn't provide much relevance aside from telling us dogs tend to follow a person's gaze (behavior similar to the previous entry).
+  
+\item \textbf{Guo et~al.\ (2009)}~\cite{guo2009gazebias}. \emph{Left gaze bias in humans, rhesus monkeys and domestic dogs}. Animal Cognition. \texttt{\small guo2009gazebias} \textperiodcentered{} Full text: \href{https://figshare.com/articles/journal_contribution/Left_gaze_bias_in_humans_rhesus_monkeys_and_domestic_dogs/24359110}{\textcolor{blue}{repository copy (Figshare)}}\newline
+  Tests for a left gaze bias in humans, rhesus monkeys and domestic dogs.
+  \draftnote{No abstract was available online, so this note is written from the title. Add the findings from the paper.}
+\item \textbf{Payne et~al.\ (2015)}~\cite{payne2015attachment}. \emph{Current perspectives on attachment and bonding in the dog--human dyad}. Psychology Research and Behavior Management. \texttt{\small payne2015attachment} \textperiodcentered{} Full text: \href{https://doi.org/10.2147/prbm.s74972}{\textcolor{blue}{publisher (open access)}}\newline
+  A review of how dog--human relationships and attachment are measured, stressing how owners' attitudes and personality shape their dogs' behaviour. It reviews the existing tools for measuring the bond and suggests refinements.
+\item \textbf{ManyDogs Project et~al.\ (2024)}~\cite{manydogs2024data}. \emph{Data from ManyDogs 1}. Journal of Open Psychology Data. \texttt{\small manydogs2024data} \textperiodcentered{} Full text: \href{https://doi.org/10.5334/jopd.109}{\textcolor{blue}{publisher (open access)}}\newline
+  The data from ManyDogs 1, the first multi-site study of dogs' responses to human pointing: 704 dogs tested at 20 sites in eight countries, with their guardians' survey answers, including the C-BARQ behaviour questionnaire. The study asked whether dogs follow a point more often when it comes with other social signals.
+\end{enumerate}
+
+\subsection*{Dog emotion and body language (25)}
+Ethology of what dogs' faces, tails and postures signal, and how reliably people read them. This underpins the emotion track and the finding that perceived labels can point the wrong way.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 11 papers using each): facial expression (5), emotion / emotional state (5), aggression / bite (5), body language / communication (3), human perception of dog emotion (3), welfare (3), valence / arousal (3), DogFACS / facial action coding (2), positive anticipation / frustration (2), stress (2), laterality / asymmetry (2), tail wagging (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}Canis familiaris\textquotedbl{}) AND (\textquotedbl{}facial expression\textquotedbl{} OR \textquotedbl{}DogFACS\textquotedbl{} OR \textquotedbl{}body language\textquotedbl{} OR \textquotedbl{}tail wagging\textquotedbl{} OR \textquotedbl{}stress signals\textquotedbl{}) AND (\textquotedbl{}emotion*\textquotedbl{} OR \textquotedbl{}affective state\textquotedbl{} OR \textquotedbl{}welfare\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{56}
+\item \textbf{Waller et~al.\ (2013)}~\cite{waller2013paedomorphic}. \emph{Paedomorphic Facial Expressions Give Dogs a Selective Advantage}. PLOS One. \texttt{\small waller2013paedomorphic} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0082686}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3873274/}{\textcolor{blue}{PubMed Central}}\newline
+  Shelter dogs that raised their inner brows more often were rehomed sooner. Uses DogFACS, the dog facial action coding system.
+
+
+  
+\item \textbf{Kaminski et~al.\ (2017)}~\cite{kaminski2017attention}. \emph{Human attention affects facial expressions in domestic dogs}. Scientific Reports. \texttt{\small kaminski2017attention} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-017-12781-x}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC5648750/}{\textcolor{blue}{PubMed Central}}\newline
+  Dogs moved their faces more, especially raising the inner brow and showing the tongue, when a person was attending to them. Food alone didn't have that effect, so the expressions are partly communicative.
+
+    
+  
+\item \textbf{Bremhorst et~al.\ (2019)}~\cite{bremhorst2019differences}. \emph{Differences in facial expressions during positive anticipation and frustration in dogs awaiting a reward}. Scientific Reports. \texttt{\small bremhorst2019differences} \textsc{starting set} \textperiodcentered{} \textbf{Emotion track: origin of the test set.} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-019-55714-6}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6917793/}{\textcolor{blue}{PubMed Central}}\newline
+  A controlled design that induces positive anticipation and frustration in Labradors waiting for food, with facial actions coded by DogFACS. The source of the LRc test set.
+
+
+  
+\item \textbf{Bremhorst et~al.\ (2022)}~\cite{bremhorst2022accuracy}. \emph{Evaluating the accuracy of facial expressions as emotion indicators across contexts in dogs}. Animal Cognition. \texttt{\small bremhorst2022accuracy} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s10071-021-01532-1}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8904359/}{\textcolor{blue}{PubMed Central}}\newline
+  Re-tests those facial actions in new contexts. Several stay linked to each state, but none is accurate enough to classify the emotion on its own.
+
+
+  
+\item \textbf{Quaranta et~al.\ (2007)}~\cite{quaranta2007tail}. \emph{Asymmetric tail-wagging responses by dogs to different emotive stimuli}. Current Biology. \texttt{\small quaranta2007tail} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.cub.2007.02.008}{\textcolor{blue}{publisher (open access)}}\newline
+  Dogs wag more to the right on seeing their owner and more to the left on seeing an unfamiliar dominant dog.
+
+
+  
+\item \textbf{Siniscalchi et~al.\ (2018)}~\cite{siniscalchi2018communication}. \emph{Communication in Dogs}. Animals. \texttt{\small siniscalchi2018communication} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/ani8080131}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6116041/}{\textcolor{blue}{PubMed Central}}\newline
+  A review of the visual, acoustic and olfactory signals dogs use with each other and with people.
+
+
+  
+\item \textbf{Beerda et~al.\ (1998)}~\cite{beerda1998stress}. \emph{Behavioural, saliva cortisol and heart rate responses to different types of stimuli in dogs}. Applied Animal Behaviour Science. \texttt{\small beerda1998stress}\newline
+  Behavioural, cortisol and heart-rate responses to aversive stimuli; the classic reference for stress signals such as a very low posture and oral behaviours.
+
+
+  
+\item \textbf{Mariti et~al.\ (2012)}~\cite{mariti2012stress}. \emph{Perception of dogs' stress by their owners}. Journal of Veterinary Behavior. \texttt{\small mariti2012stress}\newline
+  Owners recognize obvious signs of stress in their dogs but often miss subtle ones, such as yawning or nose licking.
+
+
+  
+\item \textbf{Bloom and Friedman (2013)}~\cite{bloom2013classifying}. \emph{Classifying dogs' (Canis familiaris) facial expressions from photographs}. Behavioural Processes. \texttt{\small bloom2013classifying}\newline
+  People labelled photographs of a police dog taken in situations meant to evoke particular emotions. How well they did varied a lot from one emotion to another.
+
+
+  
+\item \textbf{Molinaro and Wynne (2025)}~\cite{molinaro2025barking}. \emph{Barking Up the Wrong Tree: Human Perception of Dog Emotions Is Influenced by Extraneous Factors}. Anthrozo{\"o}s. \texttt{\small molinaro2025barking}\newline
+  868 students rated the emotions of a dog filmed in positive or negative situations. Their ratings shifted with the background and with what the human was doing, as well as with the dog itself: perceived-emotion labels carry context.
+
+
+  
+\item \textbf{Owczarczak-Garstecka et~al.\ (2018)}~\cite{owczarczak2018bites}. \emph{Online videos indicate human and dog behaviour preceding dog bites and the context in which bites occur}. Scientific Reports. \texttt{\small owczarczak2018bites} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-018-25671-7}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC5940802/}{\textcolor{blue}{PubMed Central}}\newline
+  143 YouTube bite videos, with dog and human behaviour coded before the bite in 56 of them. The warning signals a robot near dogs has to recognize.
+
+
+  
+\item \textbf{Bolwig (1964)}~\cite{bolwig1964facial}. \emph{Facial Expression in Primates With Remarks On a Parallel Development in Certain Carnivores (a Preliminary Report On Work in Progress)}. Behaviour. \texttt{\small bolwig1964facial}\newline
+  Compares the facial muscles and expressions of several primates with those of two carnivores, the suricate and the dog. Joy shows as a lifting of the face and a tightened upper lip, which the author traces to preparing a play-bite; anger shows as tightened muscles around the mouth before a hard bite. A preliminary report of unfinished work.
+\item \textbf{Fox (1970)}~\cite{fox1970canids}. \emph{A Comparative Study of the Development of Facial Expressions in Canids; Wolf, Coyote and Foxes}. Behaviour. \texttt{\small fox1970canids}\newline
+  Describes how facial expressions develop in the wolf, coyote and grey fox, and compares them with the red and Arctic fox. Wolves, coyotes and domestic dogs combine more expressions at once than foxes, and in their development the expressions shared with foxes appear first.
+\item \textbf{Bekoff (1974)}~\cite{bekoff1974play}. \emph{Social Play in Coyotes, Wolves, and Dogs}. BioScience. \texttt{\small bekoff1974play}\newline
+  Follows the development of social play in coyotes, wolves and beagles, and how the intention to play is signalled and kept up. Coyotes fought more and played less than wolves or beagles of the same age.
+\item \textbf{Cordoni et~al.\ (2016)}~\cite{cordoni2016play}. \emph{Unveiling the ``secret'' of play in dogs (Canis lupus familiaris): Asymmetry and signals}. Journal of Comparative Psychology. \texttt{\small cordoni2016play}\newline
+  203 play sessions between dogs in an off-leash park. Play bows were used in all kinds of play, while the relaxed open-mouth display came mostly in face-to-face contact play, and 82\% of these displays were not followed by a play bite. The authors read this as dogs placing the signal where it is easiest to see.
+\item \textbf{Waller et~al.\ (2013)}~\cite{waller2013dogfacs}. \emph{DogFACS: The Dog Facial Action Coding System}. Manual, University of Portsmouth. \texttt{\small waller2013dogfacs}\newline
+  The coding manual for DogFACS, the facial action coding system used to code dog faces in Waller et~al.\ (2013)~\cite{waller2013paedomorphic}, Caeiro et~al.\ (2017)~\cite{caeiro2017dogfacs}, Bremhorst et~al.\ (2019)~\cite{bremhorst2019differences} and DogFLW~\cite{martvel2025dogflw}.
+  \draftnote{No abstract was available online, so this note is written from the title. It is a manual, not a paper; add a link to it.}
+\item \textbf{Sexton et~al.\ (2023)}~\cite{sexton2023written}. \emph{What Is Written on a Dog's Face? Evaluating the Impact of Facial Phenotypes on Communication between Humans and Canines}. Animals. \texttt{\small sexton2023written}\newline
+  Owners filmed 103 dogs at home in four situations; the faces were coded with DogFACS and scored for markings, and owners rated their dog's expressivity. Dogs with plainer faces were slightly more expressive (r = -0.33). Adult dogs were more expressive than senior dogs, and trained working dogs more than untrained ones.
+\item \textbf{Hobkirk and Twiss (2024)}~\cite{hobkirk2024domestication}. \emph{Domestication constrains the ability of dogs to convey emotions via facial expressions in comparison to their wolf ancestors}. Scientific Reports. \texttt{\small hobkirk2024domestication} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-024-61110-6}{\textcolor{blue}{publisher (open access)}}\newline
+  Combinations of facial movements predicted nine affective states in captive wolves, but the same analysis did poorly on kennelled rescue dogs and confused positive with negative states, such as Friendly and Fear. The authors put this down to the dogs' altered facial morphology.
+\item \textbf{Pedretti et~al.\ (2022)}~\cite{pedretti2022audience}. \emph{Audience effect on domestic dogs' behavioural displays and facial expressions}. Scientific Reports. \texttt{\small pedretti2022audience} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-022-13566-7}{\textcolor{blue}{publisher (open access)}}\newline
+  Dogs faced positive anticipation, non-social frustration and social frustration, with salivary cortisol measured before and after. Looking away and sniffing were more common in frustration and tracked cortisol, and ears forward marked anticipation. Flattened ears, blinking, nose licking, tail wagging and whining went with the presence of an audience but not with cortisol, which suggests they are partly communicative.
+\item \textbf{Pedretti et~al.\ (2024)}~\cite{pedretti2024intra}. \emph{Intra and interspecific audience effect on domestic dogs' behavioural displays and facial expressions}. Scientific Reports. \texttt{\small pedretti2024intra}\newline
+  46 dogs were denied a food reward alone, with a person watching and with another dog watching. With a dog audience they showed more ears down, nose licking, lip wiping, panting, whining and tail wagging; cortisol did not differ between conditions. The authors read the extra displays as uncertainty rather than stress.
+\item \textbf{K{\"u}hne et~al.\ (2014)}~\cite{kuhne2014petting}. \emph{Emotions in dogs being petted by a familiar or unfamiliar person: Validating behavioural indicators of emotional states using heart rate variability}. Applied Animal Behaviour Science. \texttt{\small kuhne2014petting}\newline
+  Checks behavioural indicators of dogs' emotional states against heart rate variability while a familiar or an unfamiliar person pets them.
+  \draftnote{No abstract was available online, so this note is written from the title. Add the findings from the paper.}
+\item \textbf{Travain et~al.\ (2016)}~\cite{travain2016thermography}. \emph{How good is this food? A study on dogs' emotional responses to a potentially pleasant event using infrared thermography}. Physiology \& Behavior. \texttt{\small travain2016thermography} \textperiodcentered{} Full text: \href{http://hdl.handle.net/2434/420549}{\textcolor{blue}{repository copy (University of Milan)}}\newline
+  Measures dogs' emotional response to a potentially pleasant event, receiving food, with infrared thermography.
+  \draftnote{No abstract was available online, so this note is written from the title. Add the findings from the paper.}
+\item \textbf{Ren et~al.\ (2022)}~\cite{ren2022tail}. \emph{Left-right asymmetry and attractor-like dynamics of dog's tail wagging during dog-human interactions}. iScience. \texttt{\small ren2022tail} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.isci.2022.104747}{\textcolor{blue}{publisher (open access)}}\newline
+  Deep-learning motion tracking followed the tip of the tail during dog--human interactions. Each dog had a stable wagging signature, wagging shifted to the right over three days of interaction with a person, and it moved between stable and transitional states like an attractor.
+\item \textbf{Correia-Caeiro et~al.\ (2020)}~\cite{correiacaeiro2020perception}. \emph{Perception of dynamic facial expressions of emotion between dogs and humans}. Animal Cognition. \texttt{\small correiacaeiro2020perception} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s10071-020-01348-5}{\textcolor{blue}{publisher (open access)}}\newline
+  Eye tracking of unrestrained, untrained humans and dogs watching spontaneous facial expressions of emotion from both species. Humans adjusted their gaze to the face region, the emotion and the species; dogs adjusted it to the face region only, and their eye movements matched the diagnostic facial movements only in part.
+\item \textbf{Correia-Caeiro et~al.\ (2021)}~\cite{correiacaeiro2021bodily}. \emph{Bodily emotional expressions are a primary source of information for dogs, but not for humans}. Animal Cognition. \texttt{\small correiacaeiro2021bodily} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s10071-021-01471-x}{\textcolor{blue}{publisher (open access)}}\newline
+  Watching naturalistic emotional expressions of people and dogs, dogs looked more at the body than the head, while humans looked more at the head. In both species, older individuals looked less at the head.
+\end{enumerate}
+
+\subsection*{Automated recognition of dog emotion, pain and behaviour (12)}
+Computer-vision and machine-learning methods. The datasets these papers created are listed by their research aim in the next section.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 6 papers using each): emotion recognition (6), affective state (3), pose estimation / keypoints (3), welfare (3), pain (2), computer vision (2), facial expression analysis (2), Labrador / induced states (2), deep learning (1), explainable AI (1), vision-language models (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{}) AND (\textquotedbl{}emotion recognition\textquotedbl{} OR \textquotedbl{}pain recognition\textquotedbl{} OR \textquotedbl{}affective state\textquotedbl{}) AND (\textquotedbl{}deep learning\textquotedbl{} OR \textquotedbl{}computer vision\textquotedbl{} OR \textquotedbl{}pose estimation\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{81}
+\item \textbf{Broom{\'e} et~al.\ (2023)}~\cite{broome2023going}. \emph{Going Deeper than Tracking: A Survey of Computer-Vision Based Recognition of Animal Pain and Emotions}. International Journal of Computer Vision. \texttt{\small broome2023going} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s11263-022-01716-3}{\textcolor{blue}{publisher (open access)}}, \href{https://arxiv.org/abs/2206.08405}{\textcolor{blue}{arXiv}}\newline
+  A survey of computer vision for animal pain and affect. Its recommendations, such as splitting data by individual and checking for shortcuts, shape our benchmark design.
+
+Highly relevant, since it is a survey of existing research related to detecting animal pain/emotion, directly references previous work done in motion tracking/pose recognition.
+  
+\item \textbf{Franzoni et~al.\ (2019)}~\cite{franzoni2019preliminary}. \emph{A Preliminary Work on Dog Emotion Recognition}. IEEE/WIC/ACM International Conference on Web Intelligence - Companion Volume. \texttt{\small franzoni2019preliminary}\newline
+  An early deep-learning dog emotion classifier, and the start of the line of work that led to DogEmo.
+
+\draftnote{Maybe good to mention as an early method for emotion classification in the survey.}
+  
+\item \textbf{Ferres et~al.\ (2022)}~\cite{ferres2022posture}. \emph{Predicting Dog Emotions Based on Posture Analysis Using DeepLabCut}. Future Internet. \texttt{\small ferres2022posture} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/fi14040097}{\textcolor{blue}{publisher (open access)}}, \href{https://hdl.handle.net/1721.1/141371}{\textcolor{blue}{repository copy (DSpace@MIT)}}\newline
+  Classifies anger, fear, happiness and relaxation in 400 web photos from DeepLabCut body keypoints.
+
+\draftnote{Emotion classification using body keypoints, also good to mention as a possible method.}
+  
+\item \textbf{Boneh-Shitrit et~al.\ (2022)}~\cite{bonehshitrit2022explainable}. \emph{Explainable automated recognition of emotional states from canine facial expressions: the case of positive anticipation and frustration}. Scientific Reports. \texttt{\small bonehshitrit2022explainable} \textsc{starting set} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-022-27079-w}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9803655/}{\textcolor{blue}{PubMed Central}}\newline
+  Compares DogFACS-based and deep-learning classifiers for the Labrador anticipation and frustration states, with maps showing which facial regions they rely on.
+
+\draftnote{This is highly relevant for emotion classification methods, mainly as an alternative method to keypoint-related methods (ie. DeepLabCut). Directly uses video information of dogs to determine facial expressions, but only for a specific dog breed (not generalized).}
+  
+\item \textbf{Martvel et~al.\ (2025)}~\cite{martvel2025lvlm}. \emph{Investigating the capabilities of large vision language models in dog emotion recognition}. Scientific Reports. \texttt{\small martvel2025lvlm} \textsc{starting set} \textperiodcentered{} \textbf{Emotion track: test set (LRc).} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-025-25199-7}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12638295/}{\textcolor{blue}{PubMed Central}}\newline
+  Tests large vision-language models on dog emotion, including the induced Labrador states. Released the public LRc subset that is our emotion test set.
+
+\draftnote{This paper serves as a modern method for emotion classification using VLM. Good to mention as a language-model approach.}
+  
+\item \textbf{Koyasu et~al.\ (2024)}~\cite{koyasu2024engineering}. \emph{Emotional studies in dogs and cats and their estimation techniques: an engineering perspective}. Advanced Robotics. \texttt{\small koyasu2024engineering} \textperiodcentered{} Full text: \href{https://doi.org/10.1080/01691864.2024.2358439}{\textcolor{blue}{publisher (open access)}}\newline
+  An engineering review of emotion research in dogs and cats, and of estimating emotion from images, video and ECG. Published in a robotics journal.
+
+\draftnote{Valuable as a general wide-spread overview for emotion recognition. Section 6 mentions a few methods (Visual transformers, DeepLabCut, etc.) that have been used, worth a mention.}
+
+  
+\item \textbf{Barnard et~al.\ (2016)}~\cite{barnard2016kennel}. \emph{Quick, Accurate, Smart: 3D Computer Vision Technology Helps Assessing Confined Animals' Behaviour}. PLOS One. \texttt{\small barnard2016kennel} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0158748}{\textcolor{blue}{publisher (open access)}}\newline
+  Prototype software infers the behaviour of kennelled dogs from depth video: postures, trajectories in the kennel and patterns of movement. It can cluster frequent movement patterns without a preset ethogram, and flag deviations from normal once common patterns are trained.
+
+\draftnote{Method that automatically tracks and groups animal movement patterns. A good example of traditional machine learning for canine behavior analysis. Could be put in a different category instead of emotion recognition.}
+  
+\item \textbf{Martin et~al.\ (2024)}~\cite{martin2024tail}. \emph{Automated Depth Sensing-Based Computer Vision for Dog Tail Wagging Interpretation}. Proceedings of the International Conference on Animal-Computer Interaction. \texttt{\small martin2024tail} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3702336.3702340}{\textcolor{blue}{publisher (open access)}}\newline
+  Interprets dog tail wagging automatically from depth-camera video.
+  
+  \draftnote{No abstract was available online, so this note is written from the title. Add the findings from the paper.}
+  
+\item \textbf{Pagano (2024)}~\cite{pagano2024faces}. \emph{Faces and Tails of Emotions: Using Citizen Science and Automated Methods to Assess Emotions in Dogs}. PhD thesis, Newcastle University. \texttt{\small pagano2024faces} \textperiodcentered{} Full text: \href{https://hdl.handle.net/10443/6468}{\textcolor{blue}{repository copy (Newcastle University eTheses)}}\newline
+  Owners ran emotion-eliciting experiments with their dogs at home and filmed them, in two citizen-science studies; in the second, owners also talked to or ignored their dogs. Facial and tail features were extracted semi-automatically. Facial features classified the emotion-eliciting conditions; tail features classified only the communication condition.
+
+ \draftnote{An example of using machine learning to recognize dog emotions (automated labeling). This automatic labeling procedure made about as many errors as human labeling.}
+  
+\item \textbf{Martvel and Riemer (2025)}~\cite{martvel2025morphometrics}. \emph{Automated analysis of emotional expressions in dogs based on geometric morphometrics}. Scientific Reports. \texttt{\small martvel2025morphometrics} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-025-15741-y}{\textcolor{blue}{publisher (open access)}}\newline
+  A fully automated pipeline placed 36 DogFACS-based facial landmarks (without the ear pinnae) on owners' videos of their dogs during New Year's Eve fireworks and on a control evening, and compared face shapes with geometric morphometrics. The first fully automated facial-landmark study of emotion in a morphologically diverse sample of pet dogs filmed at home.
+
+\draftnote{Another modern method, but this time through using geometric morphometrics instead of a classification model, so it shows which facial regions change. Relevant because it differs from the other modern (VLM, etc.) approaches.}
+  
+\item \textbf{Appels et~al.\ (2025)}~\cite{appels2025automated}. \emph{Automated Facial Landmark Analysis vs. Manual Coding: Accuracy in Dog Emotional Expression Classification}. bioRxiv preprint. \texttt{\small appels2025automated} \textperiodcentered{} Full text: \href{https://doi.org/10.1101/2025.10.23.683931}{\textcolor{blue}{bioRxiv}}\newline
+  Machine learning separated firework from non-firework situations using dogs' behaviour and faces. A random forest on manually coded behaviours reached 0.83 accuracy and picked out backward-directed ears and blinking as fear indicators; the best model on automated facial landmarks reached 0.80. Manual coding did better, likely because it covers the whole body.
+
+\draftnote{Compares automated facial landmarks against manual coding on the same task, so it
+shows how much is lost by automating. Not much difference between the two, manual coding may involve labeling the whole features of the dog rather than purely the face (in this case an optimal detector may need the full posture of the dog).}
+  
+\item \textbf{Eberhardt et~al.\ (2026)}~\cite{eberhardt2026monitoring}. \emph{Appearance-based computer vision pipeline for multi-animal monitoring of canine activity, behavior and clinical observations}. Frontiers in Toxicology. \texttt{\small eberhardt2026monitoring} \textperiodcentered{} Full text: \href{https://doi.org/10.3389/ftox.2026.1758963}{\textcolor{blue}{publisher (open access)}}\newline
+  A video pipeline for group-housed laboratory dogs in drug-safety studies. It tracks up to three dogs in colour-coded harnesses (re-identification accuracy at least 92.5\%, IDF1 up to 99.9\%), its activity measure correlates with accelerometers ($r = 0.965$), and it detects 11 behaviour and clinical-sign classes with a mean class accuracy of 48\%.
+
+\draftnote{Not directly emotion related, but a general architecture of tracking multiple dogs.}
+  
+\end{enumerate}
+
+\subsection*{Datasets, grouped by the research aim they were built for (37)}
+Each dataset paper is filed under the question its authors set out to answer. That
+aim explains most of what the dataset is good and bad at for a robot: breed sets
+show one posed dog per photo, pose benchmarks spread their labels over dozens of
+species, and emotion sets differ mainly in where their labels come from.
+
+\subsubsection*{Fine-grained breed and identity recognition (4)}
+Made to tell breeds or individuals apart. Their boxes made them the obvious detection training sources. Our detection track found that they teach a detector to expect one dog per frame.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 4 papers using each): image dataset (4), fine-grained classification / categorization (3), breed (3), cats and dogs / pets (2), benchmark (2), bounding box (1), re-identification / identity (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog breed\textquotedbl{} OR \textquotedbl{}pet\textquotedbl{} OR \textquotedbl{}cats and dogs\textquotedbl{}) AND (\textquotedbl{}fine-grained classification\textquotedbl{} OR \textquotedbl{}re-identification\textquotedbl{} OR \textquotedbl{}individual identification\textquotedbl{}) AND \textquotedbl{}dataset\textquotedbl{}}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{93}
+\item \textbf{Khosla et~al.\ (2011)}~\cite{khosla2011stanforddogs}. \emph{Novel Dataset for Fine-Grained Image Categorization: Stanford Dogs}. First Workshop on Fine-Grained Visual Categorization (FGVC), IEEE Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small khosla2011stanforddogs} \textbf{Detection track: training source (AP 0.57 on APT-36K).} \textperiodcentered{} Full text: \href{https://people.csail.mit.edu/khosla/papers/fgvc2011.pdf}{\textcolor{blue}{author's copy}}\newline
+  20,580 ImageNet photos of 120 breeds with bounding boxes. Built for fine-grained classification, and the image source for StanfordExtra, Dog-Pose and DogPoseCV.
+\item \textbf{Parkhi et~al.\ (2012)}~\cite{parkhi2012pets}. \emph{Cats and dogs}. 2012 IEEE Conference on Computer Vision and Pattern Recognition. \texttt{\small parkhi2012pets} \textbf{Detection track: training source (AP 0.26).} \textperiodcentered{} Full text: \href{https://ora.ox.ac.uk/objects/uuid:0c63daf0-fff5-4da2-aac7-d22ed65a6a84/files/s9c67wp908}{\textcolor{blue}{repository copy (Oxford University Research Archive)}}\newline
+  Oxford-IIIT Pet: 37 cat and dog breeds with head boxes and segmentation trimaps; 4,978 of the images are dogs.
+\item \textbf{Zou et~al.\ (2020)}~\cite{zou2020tsinghua}. \emph{A new dataset of dog breed images and a benchmark for finegrained classification}. Computational Visual Media. \texttt{\small zou2020tsinghua} \textbf{Detection track: training source (AP 0.32).} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s41095-020-0184-6}{\textcolor{blue}{publisher (open access)}}\newline
+  Tsinghua Dogs: 70,428 images of 130 breeds, one dog per image, with body and head boxes. We found 6,485 Stanford Dogs test photos inside it.
+\item \textbf{Shinoda and Shiohara (2024)}~\cite{shinoda2024petface}. \emph{PetFace: A Large-Scale Dataset and Benchmark for Animal Identification}. Computer Vision -- ECCV 2024. \texttt{\small shinoda2024petface} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2407.13555}{\textcolor{blue}{arXiv}}\newline
+  PetFace: about a million face images across species, including 46,755 individual dogs, for re-identifying individual animals.
+\end{enumerate}
+
+\subsubsection*{Animal pose estimation benchmarks (6)}
+Made to compare keypoint detectors across many species; dogs are one class among many.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 4 papers using each): animal pose estimation (4), cross-domain / domain adaptation (4), transfer learning (4), multi-species (4), keypoints (3), benchmark (3), tracking (2), video (2).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily \textquotedbl{}animal pose estimation\textquotedbl{} AND (\textquotedbl{}benchmark\textquotedbl{} OR \textquotedbl{}dataset\textquotedbl{}) AND (\textquotedbl{}keypoint*\textquotedbl{} OR \textquotedbl{}tracking\textquotedbl{} OR \textquotedbl{}domain adaptation\textquotedbl{} OR \textquotedbl{}transfer learning\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{97}
+\item \textbf{Cao et~al.\ (2019)}~\cite{cao2019animalpose}. \emph{Cross-Domain Adaptation for Animal Pose Estimation}. 2019 IEEE/CVF International Conference on Computer Vision (ICCV). \texttt{\small cao2019animalpose} \textbf{Pose track: training source.} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/1908.05806}{\textcolor{blue}{arXiv}}\newline
+  Animal-Pose covers five species and was built to study adaptation across domains. Its 1,771 dogs supply the eye, withers and throat keypoints that StanfordExtra lacks.
+\item \textbf{Yu et~al.\ (2021)}~\cite{yu2021ap10k}. \emph{AP-10K: A Benchmark for Animal Pose Estimation in the Wild}. Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks. \texttt{\small yu2021ap10k} \textbf{Pose track: training source.} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2108.12617}{\textcolor{blue}{arXiv}}\newline
+  AP-10K: 10,015 images of 54 species with 17 keypoints.
+\item \textbf{Yang et~al.\ (2022)}~\cite{yang2022apt36k}. \emph{APT-36K: A Large-Scale Benchmark for Animal Pose Estimation and Tracking}. Advances in Neural Information Processing Systems 35. \texttt{\small yang2022apt36k} \textbf{Pose and detection tracks: test set.} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2206.05683}{\textcolor{blue}{arXiv}}\newline
+  APT-36K: 2,400 video clips of 30 species with keypoints and track identities.
+\item \textbf{Ye et~al.\ (2024)}~\cite{ye2024superanimal}. \emph{SuperAnimal pretrained pose estimation models for behavioral analysis}. Nature Communications. \texttt{\small ye2024superanimal} \textsc{starting set} \textperiodcentered{} \textbf{Behaviour track: source of the pose features.} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41467-024-48792-2}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11192880/}{\textcolor{blue}{PubMed Central}}\newline
+  SuperAnimal: pose models pretrained on merged datasets (Quadruped-80K).
+\item \textbf{Banik et~al.\ (2021)}~\cite{banik2021awapose}. \emph{A Novel Dataset for Keypoint Detection of Quadruped Animals from Images}. arXiv:2108.13958. \texttt{\small banik2021awapose} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2108.13958}{\textcolor{blue}{arXiv}}\newline
+  AwA Pose: keypoints for many quadruped species, with more keypoints per animal than earlier datasets, benchmarked on seen and unseen species.
+  \draftnote{The abstract doesn't say how many images are dogs. Check in the paper before keeping it under the review's rule that multi-species work must include dogs.}
+\item \textbf{Yang et~al.\ (2023)}~\cite{yang2023aptv2}. \emph{APTv2: Benchmarking Animal Pose Estimation and Tracking with a Large-scale Dataset and Beyond}. arXiv:2312.15612. \texttt{\small yang2023aptv2} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2312.15612}{\textcolor{blue}{arXiv}}\newline
+  APTv2: 2,749 video clips of 30 species (41,235 frames, 84,611 animal instances) with keypoints and track identities, from the authors of APT-36K~\cite{yang2022apt36k}. Benchmarks cover single-frame pose estimation within and across domains, among other tracks.
+\end{enumerate}
+
+\subsubsection*{3D shape, motion capture and animation (9)}
+Made to reconstruct dogs in 3D or to animate them. Graphics and robotics both reuse the motion capture.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 8 papers using each): 3D shape / reconstruction (6), SMAL (4), 3D pose (4), motion capture (4), breed (4), monocular / single image (3), RGB-D / depth (2), silhouette (2), animation / character control (2), in-the-wild (2).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{} OR \textquotedbl{}quadruped\textquotedbl{}) AND (\textquotedbl{}3D pose\textquotedbl{} OR \textquotedbl{}3D shape\textquotedbl{} OR \textquotedbl{}SMAL\textquotedbl{} OR \textquotedbl{}motion capture\textquotedbl{} OR \textquotedbl{}RGB-D\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{103}
+\item \textbf{Zuffi et~al.\ (2017)}~\cite{zuffi2017smal}. \emph{3D Menagerie: Modeling the 3D Shape and Pose of Animals}. 2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small zuffi2017smal} \textperiodcentered{} Full text: \href{https://openaccess.thecvf.com/content_cvpr_2017/html/Zuffi_3D_Menagerie_Modeling_CVPR_2017_paper.html}{\textcolor{blue}{CVF open access}}, \href{https://arxiv.org/abs/1611.07700}{\textcolor{blue}{arXiv}}\newline
+  SMAL, a parametric 3D model of quadruped shape learned from scans of toy figurines. Most dog 3D work fits it.
+\item \textbf{Biggs et~al.\ (2018)}~\cite{biggs2018badja}. \emph{Creatures Great and SMAL: Recovering the Shape and Motion of Animals from Video}. Computer Vision -- ACCV 2018. \texttt{\small biggs2018badja} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/1811.05804}{\textcolor{blue}{arXiv}}\newline
+  Fits SMAL to video, and introduces BADJA, a small video keypoint benchmark with three dog sequences.
+\item \textbf{Biggs et~al.\ (2020)}~\cite{biggs2020stanfordextra}. \emph{Who Left the Dogs Out? 3D Animal Reconstruction with Expectation Maximization in the Loop}. Computer Vision -- ECCV 2020. \texttt{\small biggs2020stanfordextra} \textbf{Pose track: training source (as Dog-Pose).} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2007.11110}{\textcolor{blue}{arXiv}}\newline
+  StanfordExtra: about 12,000 Stanford Dogs images with 2D keypoints and silhouettes, for fitting 3D dogs. Ultralytics repackaged it as Dog-Pose.
+\item \textbf{Ruegg et~al.\ (2022)}~\cite{ruegg2022barc}. \emph{BARC: Learning to Regress 3D Dog Shape from Images by Exploiting Breed Information}. 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small ruegg2022barc} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2203.15536}{\textcolor{blue}{arXiv}}\newline
+  BARC recovers 3D dog shape from a single image using breed information.
+\item \textbf{Kearney et~al.\ (2020)}~\cite{kearney2020rgbddog}. \emph{RGBD-Dog: Predicting Canine Pose from RGBD Sensors}. 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small kearney2020rgbddog} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2004.07788}{\textcolor{blue}{arXiv}}\newline
+  RGBD-Dog: several dog breeds recorded with Kinect cameras and optical motion capture, giving 3D ground-truth skeletons.
+\item \textbf{Xu et~al.\ (2023)}~\cite{xu2023animal3d}. \emph{Animal3D: A Comprehensive Dataset of 3D Animal Pose and Shape}. 2023 IEEE/CVF International Conference on Computer Vision (ICCV). \texttt{\small xu2023animal3d} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2308.11737}{\textcolor{blue}{arXiv}}\newline
+  Animal3D: 3,379 images of 40 species with SMAL fits; 775 images are dogs.
+\item \textbf{Zhang et~al.\ (2018)}~\cite{zhang2018mann}. \emph{Mode-adaptive neural networks for quadruped motion control}. ACM Transactions on Graphics. \texttt{\small zhang2018mann} \textperiodcentered{} Full text: \href{https://hdl.handle.net/20.500.11820/b7f8ce75-5774-4005-b7bf-478bdae6f76f}{\textcolor{blue}{repository copy (Edinburgh Research Explorer)}}\newline
+  Dog motion capture for character animation (mode-adaptive neural networks). The same motion data later taught quadruped robots to move like dogs.
+\item \textbf{Shooter et~al.\ (2024)}~\cite{shooter2024dogs3d}. \emph{Benchmarking Monocular 3D Dog Pose Estimation Using In-The-Wild Motion Capture Data}. arXiv:2406.14412. \texttt{\small shooter2024dogs3d} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2406.14412}{\textcolor{blue}{arXiv}}\newline
+  3DDogs: lab motion capture of dogs trotting, with RGB-D, IMU and pressure-mat data (3DDogs-Lab). The markers are inpainted and the dogs placed in varied scenes (3DDogs-Wild).
+\item \textbf{Zhao et~al.\ (2025)}~\cite{zhao2025webscale}. \emph{Web-Scale Collection of Video Data for 4D Animal Reconstruction}. Advances in Neural Information Processing Systems 38. \texttt{\small zhao2025webscale} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2511.01169}{\textcolor{blue}{arXiv}}\newline
+  An automated pipeline turned 30,000 YouTube videos (2 million frames) into animal-centred clips with annotations for pose, tracking and 3D/4D reconstruction. On its Animal-in-Motion benchmark of 230 quadruped sequences (11,000 frames), 2D metrics favoured model-based methods even when their 3D shapes were unrealistic.
+  \draftnote{The abstract says only ``quadruped''. Check how many of the clips are dogs.}
+\end{enumerate}
+
+\subsubsection*{Synthetic dogs (2)}
+Rendered dogs with exact labels, made because real dog video with keypoints barely existed.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 2 papers using each): synthetic data (2), domain gap / synthetic-to-real (2), pose estimation (2), video / temporal (2), game engine (Unity / GTA V) (2), 3D pose (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}synthetic\textquotedbl{} OR \textquotedbl{}simulated\textquotedbl{} OR \textquotedbl{}rendered\textquotedbl{}) AND (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}animal\textquotedbl{}) AND (\textquotedbl{}pose estimation\textquotedbl{} OR \textquotedbl{}domain gap\textquotedbl{} OR \textquotedbl{}synthetic-to-real\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{112}
+\item \textbf{Shooter et~al.\ (2024)}~\cite{shooter2024sydogvideo}. \emph{SyDog-Video: A Synthetic Dog Video Dataset for Temporal Pose Estimation}. International Journal of Computer Vision. \texttt{\small shooter2024sydogvideo} \textbf{Behaviour track: training source.} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s11263-023-01946-z}{\textcolor{blue}{publisher (open access)}}\newline
+  SyDog-Video: rendered dog videos with 2D and 3D keypoints, built for temporal pose estimation.
+\item \textbf{Shooter et~al.\ (2024)}~\cite{shooter2024digidogs}. \emph{DigiDogs: Single-View 3D Pose Estimation of Dogs Using Synthetic Training Data}. 2024 IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW). \texttt{\small shooter2024digidogs} \textbf{Behaviour track: training source.} \textperiodcentered{} Full text: \href{https://openaccess.thecvf.com/content/WACV2024W/CV4Smalls/html/Shooter_DigiDogs_Single-View_3D_Pose_Estimation_of_Dogs_Using_Synthetic_Training_WACVW_2024_paper.html}{\textcolor{blue}{CVF open access}}\newline
+  DigiDogs: 27,900 frames of synthetic dogs with 3D pose, for single-view 3D pose estimation.
+\end{enumerate}
+
+\subsubsection*{Behaviour understanding from video (7)}
+Made to recognize what animals are doing, often from the dog's own point of view.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 7 papers using each): behaviour / action recognition (7), video (6), benchmark (3), egocentric / first-person (2), dog-mounted camera (2), multimodal LLM / video QA (1), real-time (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}pet\textquotedbl{} OR \textquotedbl{}animal\textquotedbl{}) AND (\textquotedbl{}behavio* recognition\textquotedbl{} OR \textquotedbl{}action recognition\textquotedbl{} OR \textquotedbl{}egocentric video\textquotedbl{} OR \textquotedbl{}activity recognition\textquotedbl{}) AND (\textquotedbl{}video\textquotedbl{} OR \textquotedbl{}benchmark\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{114}
+\item \textbf{Del Pero et~al.\ (2017)}~\cite{delpero2017tigdog}. \emph{Behavior Discovery and Alignment of Articulated Object Classes from Unstructured Video}. International Journal of Computer Vision. \texttt{\small delpero2017tigdog} \textbf{Behaviour track: test set.} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s11263-016-0939-9}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7154839/}{\textcolor{blue}{PubMed Central}}\newline
+  TigDog: YouTube videos of tigers, horses and dogs, built for discovering behaviours without labels; the dog walk, run and jump intervals come from it.
+\item \textbf{Iwashita et~al.\ (2014)}~\cite{iwashita2014dogcentric}. \emph{First-Person Animal Activity Recognition from Egocentric Videos}. 2014 22nd International Conference on Pattern Recognition. \texttt{\small iwashita2014dogcentric} \textperiodcentered{} Full text: \href{https://robotics.ait.kyushu-u.ac.jp/yumi/db/papers/2014_ICPR_Final.pdf}{\textcolor{blue}{author's copy}}\newline
+  DogCentric: first-person video from cameras worn by four dogs, labelled with 10 activities.
+\item \textbf{Ehsani et~al.\ (2018)}~\cite{ehsani2018decade}. \emph{Who Let the Dogs Out? Modeling Dog Behavior from Visual Data}. 2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition. \texttt{\small ehsani2018decade} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/1803.10827}{\textcolor{blue}{arXiv}}\newline
+  DECADE: video from a dog-mounted camera paired with the dog's limb movements, for predicting what a dog will do next from what it sees.
+\item \textbf{Bar et~al.\ (2024)}~\cite{bar2024egopet}. \emph{EgoPet: Egomotion and Interaction Data from an Animal's Perspective}. Computer Vision -- ECCV 2024. \texttt{\small bar2024egopet} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2404.09991}{\textcolor{blue}{arXiv}}\newline
+  EgoPet: about 84 hours of animal's-eye video, mostly dogs and cats, with tasks aimed at legged robots.
+\item \textbf{Chen et~al.\ (2023)}~\cite{chen2023mammalnet}. \emph{MammalNet: A Large-Scale Video Benchmark for Mammal Recognition and Behavior Understanding}. 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small chen2023mammalnet} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2306.00576}{\textcolor{blue}{arXiv}}\newline
+  MammalNet: over 18,000 videos of 173 mammal categories with time-localized behaviours; 1,129 videos are dogs.
+\item \textbf{Attarde et~al.\ (2026)}~\cite{attarde2026k9bench}. \emph{K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos}. arXiv:2607.02680. \texttt{\small attarde2026k9bench} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2607.02680}{\textcolor{blue}{arXiv}}\newline
+  K9-Bench: 907 dog videos with about 5,000 questions for multimodal LLMs, built with a pet-robot company. Frontier models struggle with subtle posture and interaction cues.
+\item \textbf{Stock and Cavey (2021)}~\cite{stock2021goodboy}. \emph{Who's a Good Boy? Reinforcing Canine Behavior in Real-Time using Machine Learning}. arXiv:2101.02380. \texttt{\small stock2021goodboy} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2101.02380}{\textcolor{blue}{arXiv}}\newline
+  DogPoseCV: sit, stand and lie labels on Stanford Dogs images, made for a treat dispenser that rewards behaviour in real time.
+\end{enumerate}
+
+\subsubsection*{Emotion and welfare science (8)}
+Made to study dogs' inner states. Labels come from the situation, from experts or from web annotators, and that choice decides what a model can learn.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 8 papers using each): video analysis (6), DogFACS / action units (4), emotion (4), facial expression (3), facial landmarks (2), fear (2), pain (1), tail (1), detection dogs (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{}) AND (\textquotedbl{}facial landmarks\textquotedbl{} OR \textquotedbl{}DogFACS\textquotedbl{} OR \textquotedbl{}action units\textquotedbl{} OR \textquotedbl{}video analysis\textquotedbl{}) AND (\textquotedbl{}emotion*\textquotedbl{} OR \textquotedbl{}fear\textquotedbl{} OR \textquotedbl{}pain\textquotedbl{} OR \textquotedbl{}welfare\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{121}
+\item \textbf{Caeiro et~al.\ (2017)}~\cite{caeiro2017dogfacs}. \emph{Dogs and humans respond to emotionally competent stimuli by producing different facial actions}. Scientific Reports. \texttt{\small caeiro2017dogfacs} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-017-15091-4}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC5686192/}{\textcolor{blue}{PubMed Central}}\newline
+  Dog Clips: videos of dogs in situations eliciting happiness, positive anticipation, fear, frustration and relaxation, coded with DogFACS and compared with human faces. The video source of DogEmo.
+\item \textbf{G{\"a}hwiler et~al.\ (2020)}~\cite{gahwiler2020fireworks}. \emph{Fear expressions of dogs during New Year fireworks: a video analysis}. Scientific Reports. \texttt{\small gahwiler2020fireworks} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-020-72841-7}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7525486/}{\textcolor{blue}{PubMed Central}}\newline
+  Owners filmed their dogs on New Year's Eve and on a control evening, and fear behaviours during fireworks were coded.
+\item \textbf{Hern{\'a}ndez-Luquin et~al.\ (2022)}~\cite{hernandez2022debiw}. \emph{Dog emotion recognition from images in the wild: DEBIw dataset and first results}. Proceedings of the Ninth International Conference on Animal-Computer Interaction. \texttt{\small hernandez2022debiw} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3565995.3566041}{\textcolor{blue}{publisher (open access)}}\newline
+  DEBIw: 15,599 web images labelled by several annotators as aggression, anxiety, contentment or fear.
+\item \textbf{Franzoni et~al.\ (2024)}~\cite{franzoni2024dogemo}. \emph{Advanced techniques for automated emotion recognition in dogs from video data through deep learning}. Neural Computing and Applications. \texttt{\small franzoni2024dogemo} \textbf{Emotion track: training source.} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s00521-024-10042-3}{\textcolor{blue}{publisher (open access)}}\newline
+  DogEmo: Dog Clips frames released as face and body crops, with deep-learning baselines and a discussion of bias.
+\item \textbf{Zhu et~al.\ (2023)}~\cite{zhu2023audbd}. \emph{Video-based estimation of pain indicators in dogs}. 2023 11th International Conference on Affective Computing and Intelligent Interaction (ACII). \texttt{\small zhu2023audbd} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2209.13296}{\textcolor{blue}{arXiv}}\newline
+  AUDBD: videos collected by veterinarians and annotated for pain, with a model combining keypoints and RGB.
+\item \textbf{Martvel et~al.\ (2025)}~\cite{martvel2025dogflw}. \emph{Dog facial landmarks detection and its applications for facial analysis}. Scientific Reports. \texttt{\small martvel2025dogflw} \textsc{starting set} \textperiodcentered{} \textbf{Emotion track: landmark model.} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-025-07040-3}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12218811/}{\textcolor{blue}{PubMed Central}}\newline
+  DogFLW: 46 facial landmarks grounded in DogFACS, on in-the-wild dog photos.
+\item \textbf{Martvel et~al.\ (2025)}~\cite{martvel2025bmc}. \emph{Continuous automated analysis of facial dynamics of brachycephalic and normocephalic dogs in different contexts}. BMC Veterinary Research. \texttt{\small martvel2025bmc} \textperiodcentered{} Full text: \href{https://doi.org/10.1186/s12917-025-04839-0}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12102829/}{\textcolor{blue}{PubMed Central}}\newline
+  Tracks facial landmarks over time in brachycephalic and normocephalic dogs across four emotional contexts.
+\item \textbf{Martvel et~al.\ (2025)}~\cite{martvel2025tail}. \emph{Does the tail show when the nose knows? Artificial intelligence outperforms human experts at predicting detection dogs finding their target through tail kinematics}. Royal Society Open Science. \texttt{\small martvel2025tail} \textperiodcentered{} Full text: \href{https://doi.org/10.1098/rsos.250399}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12344452/}{\textcolor{blue}{PubMed Central}}\newline
+  Tail kinematics of 8 detection dogs. A model predicted when a dog was near its target odour better than 190 handlers did (66\% vs 46\%).
+\end{enumerate}
+
+\subsubsection*{Human--pet interaction (1)}
+Made to model people and pets together.
+\par\smallskip\noindent\textbf{Keywords} (the group's 1 paper uses each): human-pet interaction (1), 4D / multimodal capture (1), motion generation (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}human-pet\textquotedbl{} OR \textquotedbl{}human-dog\textquotedbl{} OR \textquotedbl{}pet\textquotedbl{}) AND (\textquotedbl{}interaction dataset\textquotedbl{} OR \textquotedbl{}motion generation\textquotedbl{} OR \textquotedbl{}4D capture\textquotedbl{} OR \textquotedbl{}motion capture\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{129}
+\item \textbf{Peng et~al.\ (2026)}~\cite{peng2026interpet4d}. \emph{InterPet4D: A Multimodal 4D Human-Pet Interaction Dataset for Pet Motion Generation}. arXiv:2607.10287. \texttt{\small peng2026interpet4d} \textsc{starting set} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2607.10287}{\textcolor{blue}{arXiv}}\newline
+  InterPet4D: multimodal 4D capture of people interacting with dogs, for generating pet motion.
+\end{enumerate}
+
+\subsection*{Additions, 2026-11-17 (40)}
+40 further papers (items 131--170), in 5 groups. They fill gaps in the first 100: barking and other
+vocal communication, motion recognition from wearable sensors, gaze, the gestures dogs produce,
+and dog datasets the dataset review had missed. Every paper covers dogs; multi-species work is
+included only where dogs are part of it. The keywords and search strings follow the same form as
+above and are meant to be run alongside the earlier ones.
+
+\paragraph{How the additions were found (2026-11-17).}
+\begin{itemize}
+  \item \textbf{Keyword search:} about 75 queries in OpenAlex on dog vocalization, wearable
+    sensing, dog--robot interaction, gaze, gestures and datasets.
+  \item \textbf{Forward search:} the papers citing 20 of the papers above (the dog--robot and dog
+    computer-vision seeds).
+  \item \textbf{Selection:} papers already in the list were removed, and those kept had to cover
+    dogs. Only OpenAlex was searched; Scopus, Web of Science, IEEE Xplore and Google Scholar
+    were not, so the search strings below are still worth running there.
+  \item \textbf{Checks:} the metadata is from Crossref, or from arXiv for the two preprints. Each
+    note is written from the paper's abstract, not its full text. For 7 papers no full abstract
+    was available (\cite{ide2021rescue}, \cite{kaminski2013point}, \cite{liu2012columbia}, \cite{miklosi2000showing}, \cite{mougeot2019dogfacenet}, \cite{petro2016role}, \cite{yin2004barking}), so their notes rest on a short summary or the title, and the keyword
+    counts for them may undercount.
+    Free full-text links were found through OpenAlex; 23 of the 40 papers have one.
+\end{itemize}
+
+\subsubsection*{Barking and vocal communication (13)}
+What dog barks and growls carry, how well people and machines read them, and the datasets built for that. The list had one paper on this (Abzaliev et~al.~\cite{abzaliev2024bark}), so this is the largest gap the additions fill. Extends ``Working dogs, sensing and animal--computer interaction'' and ``Datasets''.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 13 papers using each): bark (9), context / situation (8), classification (8), vocalization (8), individual / identity recognition (7), emotion / affect / arousal (6), machine learning / deep learning (6), acoustic features (6), dataset (4), breed (4), sex (3), speech / phonetic / lexical (3), human listeners (2), growl (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{} OR \textquotedbl{}Canis familiaris\textquotedbl{}) AND (\textquotedbl{}bark*\textquotedbl{} OR \textquotedbl{}growl*\textquotedbl{} OR \textquotedbl{}vocali?ation*\textquotedbl{}) AND (\textquotedbl{}classification\textquotedbl{} OR \textquotedbl{}machine learning\textquotedbl{} OR \textquotedbl{}deep learning\textquotedbl{} OR \textquotedbl{}acoustic\textquotedbl{} OR \textquotedbl{}context\textquotedbl{} OR \textquotedbl{}emotion*\textquotedbl{} OR \textquotedbl{}dataset\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{130}
+\item \textbf{Yin and McCowan (2004)}~\cite{yin2004barking}. \emph{Barking in domestic dogs: context specificity and individual identification}. Animal Behaviour. \texttt{\small yin2004barking}\newline
+  Discriminant analysis split barks into context-specific subtypes, even within one dog, and identified individual dogs from their barks. The starting point for treating barks as signals with content.
+\item \textbf{Pongr{\'a}cz et~al.\ (2005)}~\cite{pongracz2005listeners}. \emph{Human Listeners Are Able to Classify Dog (Canis familiaris) Barks Recorded in Different Situations}. Journal of Comparative Psychology. \texttt{\small pongracz2005listeners}\newline
+  People sorted recorded Mudi barks into the situations they came from well above chance, and rated their emotional content. Owning a dog or knowing the breed made almost no difference.
+\item \textbf{Moln{\'a}r et~al.\ (2008)}~\cite{molnar2008barks}. \emph{Classification of dog barks: a machine learning approach}. Animal Cognition. \texttt{\small molnar2008barks} \textperiodcentered{} Full text: \href{https://infoscience.epfl.ch/handle/20.500.14299/16484}{\textcolor{blue}{repository copy (EPFL Infoscience)}}\newline
+  A machine-learning algorithm trained on more than 6,000 barks from six situations classified both the context and the individual dog well above chance. The first bark classifier.
+\item \textbf{Larra{\~n}aga et~al.\ (2015)}~\cite{larranaga2015mudi}. \emph{Comparing supervised learning methods for classifying sex, age, context and individual Mudi dogs from barking}. Animal Cognition. \texttt{\small larranaga2015mudi} \textperiodcentered{} Full text: \href{https://oa.upm.es/40923/}{\textcolor{blue}{repository copy (Universidad Polit\'ecnica de Madrid)}}\newline
+  Compares four supervised learning methods and three feature-selection strategies for classifying Mudi dogs' sex, age, context and identity from their barks.
+\item \textbf{Farag{\'o} et~al.\ (2017)}~\cite{farago2017growls}. \emph{Dog growls express various contextual and affective content for human listeners}. Royal Society Open Science. \texttt{\small farago2017growls} \textperiodcentered{} Full text: \href{https://doi.org/10.1098/rsos.170134}{\textcolor{blue}{publisher (open access)}}\newline
+  People heard natural growl bouts from three social contexts, including food guarding and play, and attributed context and emotion to them. Extends the bark work to growls.
+\item \textbf{Hantke et~al.\ (2018)}~\cite{hantke2018bark}. \emph{What is my Dog Trying to Tell Me? The Automatic Recognition of the Context and Perceived Emotion of Dog Barks}. 2018 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). \texttt{\small hantke2018bark}\newline
+  Tests standard affective-computing acoustic feature sets for classifying the context and perceived emotion of dog bark sequences, and for predicting emotional intensity.
+\item \textbf{G{\'o}mez-Armenta et~al.\ (2024)}~\cite{gomezarmenta2024barking}. \emph{Automatic classification of dog barking using deep learning}. Behavioural Processes. \texttt{\small gomezarmenta2024barking}\newline
+  Deep neural networks classify the identity, breed, age, sex and context of 19,643 barks from 113 dogs.
+\item \textbf{Huang et~al.\ (2023)}~\cite{huang2023shiba}. \emph{Transcribing Vocal Communications of Domestic Shiba Inu Dogs}. Findings of the Association for Computational Linguistics: ACL 2023. \texttt{\small huang2023shiba} \textperiodcentered{} Full text: \href{https://aclanthology.org/2023.findings-acl.869/}{\textcolor{blue}{ACL Anthology}}\newline
+  Extracts Shiba Inu vocalizations from a large set of YouTube videos, labels them by scenario and location, and transcribes them into phonetic-style symbols.
+\item \textbf{Wang et~al.\ (2024)}~\cite{wang2024phonetic}. \emph{Phonetic and Lexical Discovery of Canine Vocalization}. Findings of the Association for Computational Linguistics: EMNLP 2024. \texttt{\small wang2024phonetic} \textperiodcentered{} Full text: \href{https://aclanthology.org/2024.findings-emnlp.816/}{\textcolor{blue}{ACL Anthology}}\newline
+  A self-supervised HuBERT model groups dog vocalizations into phone-like units, and grammar induction finds recurring sequences. Some of them relate to particular dog activities.
+\item \textbf{Lekhak et~al.\ (2025)}~\cite{lekhak2025dogspeak}. \emph{DogSpeak: A Canine Vocalization Classification Dataset}. Proceedings of the 33rd ACM International Conference on Multimedia. \texttt{\small lekhak2025dogspeak} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3746027.3758298}{\textcolor{blue}{publisher (open access)}}\newline
+  DogSpeak: 77,202 bark sequences (33 hours) from 156 dogs of 5 breeds, collected from social media with dog identity, sex and breed labels. Benchmarks for sex, breed and individual recognition.
+\item \textbf{Dang et~al.\ (2025)}~\cite{dang2025emotionalcanines}. \emph{EmotionalCanines: A Dataset for Analysis of Arousal and Valence in Dog Vocalization}. Proceedings of the 33rd ACM International Conference on Multimedia. \texttt{\small dang2025emotionalcanines} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3746027.3758286}{\textcolor{blue}{publisher (open access)}}\newline
+  EmotionalCanines: 1,400 dog bark sequences with arousal and valence labels, and a framework for collecting such labels at scale.
+\item \textbf{Baek et~al.\ (2026)}~\cite{baek2026cremd}. \emph{CREMD: Crowd-Sourced Emotional Multimodal Dogs Dataset}. arXiv:2602.15349. \texttt{\small baek2026cremd} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2602.15349}{\textcolor{blue}{arXiv}}\newline
+  CREMD: a crowd-sourced dataset on how the presentation mode (context, audio, video) and the annotator's background change the emotions people perceive in dogs. It bears on our finding that emotion labels depend on who assigns them.
+\item \textbf{Shaw and Riley (2020)}~\cite{shaw2020verbal}. \emph{Domestic dogs respond correctly to verbal cues issued by an artificial agent}. Applied Animal Behaviour Science. \texttt{\small shaw2020verbal}\newline
+  An artificial agent at human eye level played a recall sound and two verbal cues recorded by the owner, and dispensed food. Pet dogs responded to it correctly. The earlier study behind Shaw et~al.\ (2022)~\cite{shaw2022bark}.
+\end{enumerate}
+
+\subsubsection*{Motion and activity recognition from wearable sensors (8)}
+Recognizing what a dog is doing from sensors on its collar or harness, alone or fused with video and sound. The existing list has only Gerencs\'er et~al.~\cite{gerencser2013inertial} and Bozkurt et~al.~\cite{bozkurt2014cyber} here. Includes the one public movement-sensor dataset we found. Extends ``Working dogs, sensing and animal--computer interaction''.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 8 papers using each): wearable / collar / harness (7), accelerometer / inertial / movement sensor (7), behaviour / activity recognition (6), machine learning / deep learning (6), video (4), working / service / rescue dog (4), dataset (2), audio / sound (2), real-time (1), gesture (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{}) AND (\textquotedbl{}acceleromet*\textquotedbl{} OR \textquotedbl{}inertial\textquotedbl{} OR \textquotedbl{}IMU\textquotedbl{} OR \textquotedbl{}movement sensor\textquotedbl{} OR \textquotedbl{}wearable\textquotedbl{} OR \textquotedbl{}collar\textquotedbl{} OR \textquotedbl{}harness\textquotedbl{}) AND (\textquotedbl{}activity recognition\textquotedbl{} OR \textquotedbl{}behavio* classification\textquotedbl{} OR \textquotedbl{}behavio* recognition\textquotedbl{} OR \textquotedbl{}gesture*\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{143}
+\item \textbf{Ladha et~al.\ (2013)}~\cite{ladha2013dogslife}. \emph{Dog's Life: Wearable Activity Recognition for Dogs}. Proceedings of the 2013 ACM International Joint Conference on Pervasive and Ubiquitous Computing. \texttt{\small ladha2013dogslife}\newline
+  A collar-worn accelerometer and a statistical classifier recognize welfare-relevant dog activities in everyday settings. The first wearable activity recognition for dogs.
+\item \textbf{Vehkaoja et~al.\ (2022)}~\cite{vehkaoja2022dataset}. \emph{Description of movement sensor dataset for dog behavior classification}. Data in Brief. \texttt{\small vehkaoja2022dataset} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.dib.2022.107822}{\textcolor{blue}{publisher (open access)}}\newline
+  A public dataset: collar and harness movement-sensor data from 45 dogs performing seven behaviours (sitting, standing, lying, trotting, walking, playing, sniffing), annotated from video.
+\item \textbf{Kumpulainen et~al.\ (2021)}~\cite{kumpulainen2021harness}. \emph{Dog behaviour classification with movement sensors placed on the harness and the collar}. Applied Animal Behaviour Science. \texttt{\small kumpulainen2021harness} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.applanim.2021.105393}{\textcolor{blue}{publisher (open access)}}\newline
+  Supervised classifiers on accelerometer and gyroscope data from 45 dogs recognize seven activities, comparing a sensor on the harness with one on the collar. The analysis of the dataset of Vehkaoja et~al.~\cite{vehkaoja2022dataset}.
+\item \textbf{Chambers et~al.\ (2021)}~\cite{chambers2021collar}. \emph{Deep Learning Classification of Canine Behavior Using a Single Collar-Mounted Accelerometer: Real-World Validation}. Animals. \texttt{\small chambers2021collar} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/ani11061549}{\textcolor{blue}{publisher (open access)}}\newline
+  A deep-learning model classifies dog behaviour at sub-second resolution from a commercial collar accelerometer, trained on labels from more than 5,000 videos.
+\item \textbf{Kasnesis et~al.\ (2022)}~\cite{kasnesis2022sar}. \emph{Deep Learning Empowered Wearable-Based Behavior Recognition for Search and Rescue Dogs}. Sensors. \texttt{\small kasnesis2022sar} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/s22030993}{\textcolor{blue}{publisher (open access)}}\newline
+  A wearable for search-and-rescue dogs monitors activity, audio and location in real time, and a deep-learning model alerts the team when the dog finds a victim.
+\item \textbf{Kim and Moon (2022)}~\cite{kim2022multimodal}. \emph{Dog Behavior Recognition Based on Multimodal Data from a Camera and Wearable Device}. Applied Sciences. \texttt{\small kim2022multimodal} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/app12063199}{\textcolor{blue}{publisher (open access)}}\newline
+  Fuses camera video with wearable-sensor data to recognize seven dog behaviours.
+\item \textbf{Ide et~al.\ (2021)}~\cite{ide2021rescue}. \emph{Rescue Dog Action Recognition by Integrating Ego-Centric Video, Sound and Sensor Information}. Pattern Recognition. ICPR International Workshops and Challenges. \texttt{\small ide2021rescue}\newline
+  Recognizes the actions of rescue dogs by combining egocentric video, sound and sensor data.
+  \draftnote{No abstract was available online, so this note is written from the title.}
+\item \textbf{Valentin et~al.\ (2016)}~\cite{valentin2016gestures}. \emph{Creating collar-sensed motion gestures for dog-human communication in service applications}. Proceedings of the 2016 ACM International Symposium on Wearable Computers. \texttt{\small valentin2016gestures} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/2971763.2971788}{\textcolor{blue}{publisher (free to read)}}\newline
+  Defines motion gestures a working dog can perform to signal its handler, sensed at the collar. Four gestures could be trained and were recognized with 75--100\% accuracy. The closest prior work to treating gestures as sequences of motion.
+\end{enumerate}
+
+\subsubsection*{More on dogs meeting robots and artificial agents (7)}
+Further experiments with UMOs and robotic replicas, a position paper, and two recent robotics papers. Extends ``Dogs meeting robots and artificial agents'' and ``Dogs as a model for robots''.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 7 papers using each): robot (5), social interaction / behaviour (4), inanimate / artificial agent (4), unidentified moving object (UMO) (2), animacy / motion cues (2), gaze (1), tail (1), companion robot (1), quadruped / legged robot (1), welfare (1), navigation / delivery robot (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{} OR \textquotedbl{}Canis familiaris\textquotedbl{}) AND (\textquotedbl{}robot*\textquotedbl{} OR \textquotedbl{}unidentified moving object\textquotedbl{} OR \textquotedbl{}inanimate agent\textquotedbl{} OR \textquotedbl{}dog model\textquotedbl{} OR \textquotedbl{}replica\textquotedbl{}) AND (\textquotedbl{}animacy\textquotedbl{} OR \textquotedbl{}social\textquotedbl{} OR \textquotedbl{}tail\textquotedbl{} OR \textquotedbl{}welfare\textquotedbl{} OR \textquotedbl{}navigation\textquotedbl{} OR \textquotedbl{}motion capture\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{151}
+\item \textbf{Petr{\'o} et~al.\ (2016)}~\cite{petro2016role}. \emph{Dogs (Canis familiaris) adjust their social behaviour to the differential role of inanimate interactive agents}. Animal Cognition. \texttt{\small petro2016role}\newline
+  Dogs gazed at two UMOs equally, but looked at, approached and touched first the one whose role fitted the problem they faced.
+\item \textbf{Gergely et~al.\ (2016)}~\cite{gergely2016anotb}. \emph{Social Interaction with an ``Unidentified Moving Object'' Elicits A-Not-B Error in Domestic Dogs}. PLOS One. \texttt{\small gergely2016anotb} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0151600}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4830451/}{\textcolor{blue}{PubMed Central}}\newline
+  Dogs worked with a human, a UMO that interacted with them cooperatively, or an unresponsive UMO. The social UMO drew the A-not-B search error that dogs otherwise make with humans.
+\item \textbf{Abdai et~al.\ (2017)}~\cite{abdai2017animacy}. \emph{Novel approach to study the perception of animacy in dogs}. PLOS One. \texttt{\small abdai2017animacy} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0177010}{\textcolor{blue}{publisher (open access)}}\newline
+  A new method for testing animacy perception: dogs watch inanimate agents perform a chasing-like movement pattern in a live demonstration, not on a screen.
+\item \textbf{Leaver and Reimchen (2008)}~\cite{leaver2008tail}. \emph{Behavioural responses of Canis familiaris to different tail lengths of a remotely-controlled life-size dog replica}. Behaviour. \texttt{\small leaver2008tail}\newline
+  A life-size dog model with a short or long, still or wagging tail was approached by 492 off-leash dogs. Larger dogs approached a long wagging tail more readily than a long still one. An early use of a robotic replica to study dog signalling.
+\item \textbf{Lakatos (2017)}~\cite{lakatos2017models}. \emph{Dogs as Behavior Models for Companion Robots: How Can Human--Dog Interactions Assist Social Robotics?} IEEE Transactions on Cognitive and Developmental Systems. \texttt{\small lakatos2017models}\newline
+  A position paper for using dog behaviour as the model for companion robots, reviewing three experimental studies that did so.
+\item \textbf{Zhang and Smith (2026)}~\cite{zhang2026welfare}. \emph{Robot Navigation and Canine Welfare: A Pilot Study Surfacing Challenges for Cross-Species Legibility and Proxy Validity in Animal-Machine Interaction}. arXiv:2610.40921. \texttt{\small zhang2026welfare} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2610.40921}{\textcolor{blue}{arXiv}}\newline
+  A pilot study of a delivery robot that arcs away from a dog once it reaches the dog's alert distance, tested in a home with one companion dog.
+\item \textbf{Han et~al.\ (2024)}~\cite{han2024lifelike}. \emph{Lifelike agility and play in quadrupedal robots using reinforcement learning and generative pre-trained models}. Nature Machine Intelligence. \texttt{\small han2024lifelike} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2308.15143}{\textcolor{blue}{arXiv}}\newline
+  Generative models pre-trained on animal motion data drive a quadruped robot with lifelike agility and play.
+  \draftnote{Check in the full text that the motion data is dog motion capture before citing it as such; the abstract says only ``animals''.}
+\end{enumerate}
+
+\subsubsection*{Gaze tracking and the gestures dogs produce (6)}
+How a dog's gaze can be measured, and the gestures dogs themselves use to communicate with people. This supports the note in \texttt{outline.tex} on gaze tracking and on gestures as sequences of motions, which the list didn't cover. Extends ``Dog social cognition''.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 6 papers using each): communication (4), eye tracking (3), referential signals (3), gaze / visual attention (3), head-mounted / mobile (3), pointing (3), showing behaviour (2), gesture (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}Canis familiaris\textquotedbl{}) AND (\textquotedbl{}eye tracking\textquotedbl{} OR \textquotedbl{}eye-tracking\textquotedbl{} OR \textquotedbl{}gaze\textquotedbl{} OR \textquotedbl{}referential\textquotedbl{} OR \textquotedbl{}showing behavio*\textquotedbl{} OR \textquotedbl{}gesture*\textquotedbl{}) AND (\textquotedbl{}head-mounted\textquotedbl{} OR \textquotedbl{}mobile\textquotedbl{} OR \textquotedbl{}pointing\textquotedbl{} OR \textquotedbl{}communication\textquotedbl{} OR \textquotedbl{}signal*\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{158}
+\item \textbf{Williams et~al.\ (2011)}~\cite{williams2011eyetracker}. \emph{Development of a head-mounted, eye-tracking system for dogs}. Journal of Neuroscience Methods. \texttt{\small williams2011eyetracker} \textperiodcentered{} Full text: \href{https://figshare.com/articles/journal_contribution/Development_of_a_head-mounted_eye-tracking_system_for_dogs/24377467}{\textcolor{blue}{repository copy (Figshare)}}\newline
+  A head-mounted, video-based eye tracker for dogs with a calibration procedure, accurate to 2--3 degrees, that leaves the dog free to move.
+\item \textbf{Pelgrim et~al.\ (2022)}~\cite{pelgrim2022eyetracking}. \emph{Head-mounted mobile eye-tracking in the domestic dog: A new method}. Behavior Research Methods. \texttt{\small pelgrim2022eyetracking} \textperiodcentered{} Full text: \href{https://doi.org/10.3758/s13428-022-01907-3}{\textcolor{blue}{publisher (free to read)}}\newline
+  A head-mounted mobile eye tracker for dogs, for studying what they look at as they move through real environments.
+\item \textbf{V{\"o}lter et~al.\ (2025)}~\cite{volter2025eyetracking}. \emph{Using mobile eye tracking to study dogs' understanding of human referential communication}. Proceedings of the Royal Society B: Biological Sciences. \texttt{\small volter2025eyetracking} \textperiodcentered{} Full text: \href{https://doi.org/10.1098/rspb.2024.2765}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11813580/}{\textcolor{blue}{PubMed Central}}\newline
+  Mobile eye tracking during real interactions shows how pointing and gaze cues direct dogs' visual attention and bias their choices in an object-choice task.
+\item \textbf{Worsley and O'Hara (2018)}~\cite{worsley2018referential}. \emph{Cross-species referential signalling events in domestic dogs (Canis familiaris)}. Animal Cognition. \texttt{\small worsley2018referential} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s10071-018-1181-3}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6004278/}{\textcolor{blue}{PubMed Central}}\newline
+  37 pet dogs were filmed at home by their owners in 242 videos, and the referential gestures they used to direct a person's attention were catalogued.
+  \draftnote{Add the number of distinct gestures from the paper; the part of the abstract we saw doesn't give it.}
+\item \textbf{Mikl{\'o}si et~al.\ (2000)}~\cite{miklosi2000showing}. \emph{Intentional behaviour in dog-human communication: an experimental analysis of ``showing'' behaviour in the dog}. Animal Cognition. \texttt{\small miklosi2000showing}\newline
+  An experimental analysis of ``showing'': how dogs direct a person to something they can't reach themselves.
+  \draftnote{No abstract was available online, so this note is written from the title. Add the findings from the paper.}
+\item \textbf{Kaminski and Nitzschner (2013)}~\cite{kaminski2013point}. \emph{Do dogs get the point? A review of dog--human communication ability}. Learning and Motivation. \texttt{\small kaminski2013point}\newline
+  A review arguing that dogs' understanding of human communication is more specialized than some predicted, and best explained as an adaptation to the work humans have used dogs for.
+\end{enumerate}
+
+\subsubsection*{More dog vision datasets and tools (6)}
+Dog datasets and tools missing from the dataset section: breed with part labels, 3D shape and motion capture, pets in 3D video, face identity, and video behaviour analysis. Extends ``Datasets''.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 6 papers using each): dataset (3), parametric model / prior (3), 3D shape / pose / reconstruction (2), video (2), breed (1), face verification / identification (1), motion capture (1), behaviour analysis (1), part localization (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{} OR \textquotedbl{}pet\textquotedbl{}) AND (\textquotedbl{}dataset\textquotedbl{} OR \textquotedbl{}benchmark\textquotedbl{}) AND (\textquotedbl{}3D reconstruction\textquotedbl{} OR \textquotedbl{}parametric model\textquotedbl{} OR \textquotedbl{}motion capture\textquotedbl{} OR \textquotedbl{}face verification\textquotedbl{} OR \textquotedbl{}identification\textquotedbl{} OR \textquotedbl{}part localization\textquotedbl{} OR \textquotedbl{}video analysis\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{164}
+\item \textbf{Liu et~al.\ (2012)}~\cite{liu2012columbia}. \emph{Dog Breed Classification Using Part Localization}. Computer Vision -- ECCV 2012. \texttt{\small liu2012columbia}\newline
+  Fine-grained breed classification that first locates parts of the dog's face. Accurate part localization improved classification markedly.
+  \draftnote{This paper introduced the Columbia Dogs with Parts dataset. Add its size (breeds, images, part labels) from the paper.}
+\item \textbf{R{\"u}egg et~al.\ (2023)}~\cite{ruegg2023bite}. \emph{BITE: Beyond Priors for Improved Three-D Dog Pose Estimation}. 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small ruegg2023bite}\newline
+  BITE: a dog-specific 3D shape model (D-SMAL) and a method that recovers dogs sitting and lying down, poses in which earlier methods fail.
+\item \textbf{Sinha et~al.\ (2023)}~\cite{sinha2023cop3d}. \emph{Common Pets in 3D: Dynamic New-View Synthesis of Real-Life Deformable Categories}. 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small sinha2023cop3d} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2211.03889}{\textcolor{blue}{arXiv}}\newline
+  CoP3D: crowd-sourced videos of about 4,200 distinct cats and dogs, for benchmarking non-rigid 3D reconstruction in the wild.
+\item \textbf{Deane et~al.\ (2024)}~\cite{deane2024rgbtdog}. \emph{RGBT-Dog: A Parametric Model and Pose Prior For Canine Body Analysis Data Creation}. 2024 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV). \texttt{\small deane2024rgbtdog}\newline
+  RGBT-Dog: a large canine motion-capture dataset and a parametric model, used to generate labelled synthetic training images in several modalities.
+\item \textbf{Mougeot et~al.\ (2019)}~\cite{mougeot2019dogfacenet}. \emph{A Deep Learning Approach for Dog Face Verification and Recognition}. PRICAI 2019: Trends in Artificial Intelligence. \texttt{\small mougeot2019dogfacenet}\newline
+  DogFaceNet: a network trained with a triplet loss for dog face verification (92\% accuracy) and one-shot recognition.
+\item \textbf{Amir et~al.\ (2017)}~\cite{amir2017blyzer}. \emph{K9-Blyzer: Towards Video-Based Automatic Analysis of Canine Behavior}. Proceedings of the Fourth International Conference on Animal-Computer Interaction. \texttt{\small amir2017blyzer}\newline
+  K9-Blyzer: a tool for automatic video analysis of dog behaviour, with preliminary results on dog--robot interactions.
+\end{enumerate}
+
+\subsection*{Follow-up, 2026-11-22: recognizing what a dog is focused on or indicating (34)}
+34 papers (items 171--204) answering the note at the end of this appendix: how a robot, or
+just a camera, could tell which area or object a dog is trying to draw attention to. The
+motivating uses are a dog guiding a robot to a trapped person in a building, to the one bag
+with drugs among a hundred, or to a damaged stretch of sewer. The papers are in 6 groups.
+They cover how dogs point things out to people, how detection dogs indicate, how a dog's
+gaze has been measured, recognizing alerts automatically, dog--robot search systems, and
+gaze-target methods from other species. Papers already in the list are cited in each
+group's introduction rather than repeated.
+
+\paragraph{What the search found.}
+\begin{itemize}
+  \item \textbf{No published system yet infers, from an outside camera, which object or
+    area a dog is indicating.} The closest work comes from three directions:
+    \begin{itemize}
+      \item \emph{What the dog looks at}, measured with eye trackers or smart glasses on
+        the dog \cite{zhao2022canine,pelgrim2025walks}.
+      \item \emph{That an alert has happened}, detected from collar sensors
+        \cite{brady2025collar,raju2023signalling,valentin2016gestures} or, in one student
+        thesis, from video keypoints \cite{oz2026police}.
+      \item \emph{Whether a find is coming}, predicted from a detection dog's movement or
+        tail \cite{schultz2026missed,martvel2025tail}, with dog and handler tracked on
+        video \cite{kaufhold2026search}.
+    \end{itemize}
+  \item \textbf{The cues to detect are well described in ethology.} They are gaze
+    alternation between the target and a person, attention-getting, and body orientation
+    \cite{miklosi2000showing,gaunet2011referential,savalli2014food}. Dogs also use their
+    own position near the target as a signal \cite{gaunet2011referential}, which covers the
+    case where a dog doesn't look straight at what it wants. Signalling tends to come in
+    bursts after eye contact with a person \cite{savalli2016eyecontact}.
+  \item \textbf{For scent targets, where the dog stops matters more than where it looks.}
+    A detection dog reports a find with a trained indication at the source, and changes in
+    sniffing come first \cite{concha2014sniffing}. Dogs pass within 1~m of nearly every
+    target but indicate on only about one in six passes \cite{kaufhold2026search}.
+    Handlers' expectations shift where indications happen \cite{lit2011handler}, so a
+    system that reads the dog should not take cues from the handler.
+  \item \textbf{A plausible pipeline} combines four parts:
+    \begin{itemize}
+      \item track the dog and its keypoints (as in our pose track);
+      \item estimate head and body direction, as primate head-pose models do
+        \cite{bethell2022headpose}, and the attended target with a gaze-target model
+        adapted from people \cite{chong2020attended,ryan2025gazelle};
+      \item detect alert events (sit, freeze, stare, spin, bark) and gaze alternation with
+        a person;
+      \item weight the dog's position at the alert highly for scent work.
+    \end{itemize}
+    The eye-tracking datasets above could supply ground truth.
+\end{itemize}
+
+\subsubsection*{How dogs point things out to people (8)}
+Behavioural studies of how dogs direct a person to something they want or have found: gaze alternation between the target and the person, attention-getting, body orientation and position. These are the cues a camera would have to read. They extend ``showing'' and the referential gestures already listed \cite{miklosi2000showing,worsley2018referential}.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 8 papers using each): gaze alternation (6), showing / out-of-reach task (6), referential communication (5), owner (5), body orientation / position (5), intentional communication (4), attention-getting (4), eye contact (1), pointing (1), predatory sequence (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}Canis familiaris\textquotedbl{}) AND (\textquotedbl{}showing\textquotedbl{} OR \textquotedbl{}referential communication\textquotedbl{} OR \textquotedbl{}gaze alternation\textquotedbl{} OR \textquotedbl{}out-of-reach\textquotedbl{}) AND (\textquotedbl{}owner\textquotedbl{} OR \textquotedbl{}human\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{170}
+\item \textbf{Hare et~al.\ (1998)}~\cite{hare1998communication}. \emph{Communication of Food Location Between Human and Dog (\emph{Canis Familiaris})}. Evolution of Communication. \texttt{\small hare1998communication}\newline
+  Two dogs followed human pointing, and head-plus-eye gaze, to hidden food. One dog then led a naive person to the right one of three hiding places, mainly by barking and orienting its body toward the food, whether or not the person could see it.
+\item \textbf{Gaunet (2010)}~\cite{gaunet2010toy}. \emph{How do guide dogs and pet dogs (Canis familiaris) ask their owners for their toy and for playing?} Animal Cognition. \texttt{\small gaunet2010toy}\newline
+  12 guide dogs and 12 pet dogs asked blind or sighted owners for a toy they couldn't reach. Both groups gazed at the hidden toy, alternated gaze between toy and owner, and kept signalling until they got the toy. The signals were about a specific place, but the dogs didn't adjust them to whether the owner could see.
+\item \textbf{Gaunet and Deputte (2011)}~\cite{gaunet2011referential}. \emph{Functionally referential and intentional communication in the domestic dog: effects of spatial and social contexts}. Animal Cognition. \texttt{\small gaunet2011referential}\newline
+  With a favourite toy hidden out of reach at four heights, dogs' gazing at the container and gaze alternation met the criteria for referential, intentional communication. The dogs also used their own position near the target as a signal, which matters when a dog doesn't look straight at what it wants.
+\item \textbf{Savalli et~al.\ (2014)}~\cite{savalli2014food}. \emph{Are Dogs Able to Communicate with Their Owners about a Desirable Food in a Referential and Intentional Way?} PLOS One. \texttt{\small savalli2014food} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0108003}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4169500/}{\textcolor{blue}{PubMed Central}}\newline
+  29 dogs facing visible but unreachable food alternated gaze between owner and food, used attention-getting behaviours and persisted, meeting the operational criteria for referential and intentional communication.
+\item \textbf{Savalli et~al.\ (2016)}~\cite{savalli2016eyecontact}. \emph{Eye Contact Is Crucial for Referential Communication in Pet Dogs}. PLOS One. \texttt{\small savalli2016eyecontact} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0162161}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC5023129/}{\textcolor{blue}{PubMed Central}}\newline
+  Dogs signalled more (gaze alternation, sustained gaze) once they had made eye contact with their owner, rather than following the details of the owner's head or eye direction. A camera reading a dog should expect signalling to come in bursts after the dog catches a person's eye.
+\item \textbf{Prato-Previde et~al.\ (2023)}~\cite{pratoprevide2023showing}. \emph{When the owner does not know: comparing puppies and adult dogs' showing behavior}. Animal Cognition. \texttt{\small pratoprevide2023showing} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s10071-023-01744-7}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10066169/}{\textcolor{blue}{PubMed Central}}\newline
+  Puppies aged 4--6 months showed as much ``showing'' as adult dogs: more gaze alternation between a cabinet hiding food and an owner who didn't know where it was, when both were present.
+\item \textbf{P{\'e}rez Fraga et~al.\ (2023)}~\cite{perezfraga2023outofreach}. \emph{Out-of-reach rewards elicit human-oriented referential communicative behaviours in family dogs but not in family pigs}. Scientific Reports. \texttt{\small perezfraga2023outofreach} \textperiodcentered{} Full text: \href{https://doi.org/10.1038/s41598-022-26503-5}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9871027/}{\textcolor{blue}{PubMed Central}}\newline
+  Dogs, but not similarly raised pet pigs, alternated orientation between a person and an out-of-reach reward more when both were present. Referential communication with people isn't automatic in domestic animals.
+\item \textbf{Broseghini et~al.\ (2024)}~\cite{broseghini2024predatory}. \emph{Ethogram of the predatory sequence of dogs (Canis familiaris)}. Applied Animal Behaviour Science. \texttt{\small broseghini2024predatory} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.applanim.2024.106402}{\textcolor{blue}{publisher (open access)}}, \href{https://hdl.handle.net/11577/3528662}{\textcolor{blue}{repository copy (Padua Research Archive)}}\newline
+  An ethogram of the dog predatory sequence (search, approach, chase, bite) built from 60 videos, noting differences between working groups such as pointing breeds. The behavioural vocabulary for a hunting dog's point.
+\end{enumerate}
+
+\subsubsection*{Scent work: the target is smelled, not necessarily looked at (7)}
+In detection work the dog finds the target by smell and reports it with a trained indication, such as sitting, freezing or staring at the source. These papers show what precedes an indication, how often dogs pass targets without indicating, and how handlers shape where indications happen. They add to the detection-dog papers already listed \cite{schultz2026missed,martvel2025tail}.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 7 papers using each): detection dog / sniffer dog (7), search behaviour (7), handler (6), target odour (6), alert / indication (5), sniffing (3), false alerts / misses (3), video analysis / tracking (3).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}detection dog\textquotedbl{} OR \textquotedbl{}sniffer dog\textquotedbl{} OR \textquotedbl{}scent detection\textquotedbl{}) AND (\textquotedbl{}sniffing\textquotedbl{} OR \textquotedbl{}alert\textquotedbl{} OR \textquotedbl{}indication\textquotedbl{} OR \textquotedbl{}handler\textquotedbl{} OR \textquotedbl{}search behaviour\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{178}
+\item \textbf{Concha et~al.\ (2014)}~\cite{concha2014sniffing}. \emph{Using Sniffing Behavior to Differentiate True Negative from False Negative Responses in Trained Scent-Detection Dogs}. Chemical Senses. \texttt{\small concha2014sniffing} \textperiodcentered{} Full text: \href{https://doi.org/10.1093/chemse/bju045}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4201303/}{\textcolor{blue}{PubMed Central}}\newline
+  Frame-by-frame analysis of 200 videos of 10 detection dogs. Sniffing was shorter for true negatives than for false negatives, true positives and false positives, and true negatives drew only one sniffing episode. Sniffing carries information about a find even when the trained alert doesn't follow.
+\item \textbf{Gazit et~al.\ (2003)}~\cite{gazit2003sniffing}. \emph{A simple system for the remote detection and analysis of sniffing in explosives detection dogs}. Behavior Research Methods, Instruments, \& Computers. \texttt{\small gazit2003sniffing} \textperiodcentered{} Full text: \href{https://doi.org/10.3758/bf03195499}{\textcolor{blue}{publisher (open access)}}\newline
+  A device that relays sounds from a detection dog's muzzle, so the handler can tell when the dog is actually sniffing during a search, and that supports computer analysis of sniffing.
+\item \textbf{Lit et~al.\ (2011)}~\cite{lit2011handler}. \emph{Handler beliefs affect scent detection dog outcomes}. Animal Cognition. \texttt{\small lit2011handler} \textperiodcentered{} Full text: \href{https://doi.org/10.1007/s10071-010-0373-2}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3078300/}{\textcolor{blue}{PubMed Central}}\newline
+  18 drug and explosive detection teams searched areas with no target scent. When handlers were falsely told a location was marked, they called more alerts there: handler beliefs, more than decoy scents, decided where alerts happened. A system reading a dog's indications should be blind to the handler.
+\item \textbf{DeChant et~al.\ (2020)}~\cite{dechant2020handler}. \emph{Effect of Handler Knowledge of the Detection Task on Canine Search Behavior and Performance}. Frontiers in Veterinary Science. \texttt{\small dechant2020handler} \textperiodcentered{} Full text: \href{https://doi.org/10.3389/fvets.2020.00250}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7266931/}{\textcolor{blue}{PubMed Central}}\newline
+  Telling handlers how many hides there were changed the team's search (time spent, how often the dog looked back at the handler) but not the false-alert rate. When dogs missed a target, they still showed more interest at its location.
+\item \textbf{Parr-Cortes et~al.\ (2026)}~\cite{parrcortes2026handler}. \emph{How does the behaviour of bio-detection dogs correlate with handler decision-making?} Applied Animal Behaviour Science. \texttt{\small parrcortes2026handler} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.applanim.2026.107178}{\textcolor{blue}{publisher (open access)}}, \href{https://doi.org/10.2139/ssrn.6597661}{\textcolor{blue}{repository copy (SSRN Electronic Journal)}}\newline
+  Eight raters scored 84 videos of 11 disease-detection dogs. Sitting and time in contact with the sample port were associated with targets and read as indications; subtler cues such as a ``head knock'' were read as interest or hesitation.
+\item \textbf{Kaufhold et~al.\ (2026)}~\cite{kaufhold2026search}. \emph{The search process of professional detection dog teams in realistic environments}. arXiv:2610.07129. \texttt{\small kaufhold2026search} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2610.07129}{\textcolor{blue}{arXiv}}\newline
+  109 searches by 37 narcotics teams, recorded on video and tracked with computer vision alongside behaviour coding. Dogs came within 1~m of nearly every target but indicated on only about one in six of these passes, so most misses happened at the encounter rather than from poor coverage.
+\item \textbf{Zhong and Chen (2023)}~\cite{zhong2023waterleak}. \emph{Sniffer dogs as an emerging approach for water leakage detection}. Water Supply. \texttt{\small zhong2023waterleak} \textperiodcentered{} Full text: \href{https://doi.org/10.2166/ws.2023.284}{\textcolor{blue}{publisher (open access)}}\newline
+  A review of sniffer dogs trained on chlorine to find leaks in buried water pipes, from laboratory tests to small field deployments. A precedent for using dogs to find infrastructure damage.
+\end{enumerate}
+
+\subsubsection*{Measuring where a dog looks (4)}
+Eye tracking and head-mounted cameras that record what a dog fixates on. They add to the eye trackers already listed \cite{williams2011eyetracker,pelgrim2022eyetracking,volter2025eyetracking}. These papers give the ground truth that a camera-based estimate of a dog's attention would be checked against.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 4 papers using each): eye tracking (4), visual attention (3), gaze / fixation (3), head-mounted / eyewear / mobile (3), computer vision / deep learning (2), real-world scenes (2), dataset (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{}) AND (\textquotedbl{}eye tracking\textquotedbl{} OR \textquotedbl{}eye-tracking\textquotedbl{} OR \textquotedbl{}gaze\textquotedbl{} OR \textquotedbl{}visual attention\textquotedbl{}) AND (\textquotedbl{}head-mounted\textquotedbl{} OR \textquotedbl{}mobile\textquotedbl{} OR \textquotedbl{}eyewear\textquotedbl{} OR \textquotedbl{}computer vision\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{185}
+\item \textbf{Somppi et~al.\ (2012)}~\cite{somppi2012images}. \emph{Dogs do look at images: eye tracking in canine cognition research}. Animal Cognition. \texttt{\small somppi2012images}\newline
+  Contact-free eye tracking of six dogs viewing images. The dogs fixated the informative regions of pictures without training, and preferred images of dog faces.
+  \draftnote{Not very relevant. Mainly a cognition study about trying to induce the dogs to look at specific features in photographs, not really about detecting where a dog's focus is}
+\item \textbf{Huber et~al.\ (2023)}~\cite{huber2023eyetracking}. \emph{Eye Tracking in Dogs: Achievements and Challenges}. Comparative Cognition \& Behavior Reviews. \texttt{\small huber2023eyetracking} \textperiodcentered{} Full text: \href{https://doi.org/10.3819/ccbr.2023.180005}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7616291/}{\textcolor{blue}{PubMed Central}}\newline
+  A review of dog eye tracking: what it has shown, its problems (calibration, small samples, artificial stimuli), and the case for mobile eye tracking in real settings.
+  \draftnote{Relevant. Includes comparisons of different methods of eye tracking, including the problems associated with relying on eye tracking for telling where a dog's attention is focused. Kind of a survey paper as well}
+\item \textbf{Zhao et~al.\ (2022)}~\cite{zhao2022canine}. \emph{Unveiling Causal Attention in Dogs' Eyes with Smart Eyewear}. Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies. \texttt{\small zhao2022canine} \textperiodcentered{} Full text: \href{https://strathprints.strath.ac.uk/89123/}{\textcolor{blue}{accepted manuscript (Strathprints)}}, \href{https://doi.org/10.1145/3569490}{\textcolor{blue}{publisher (open access)}}\newline
+  Smart glasses for dogs with a deep network (CANINE) that infers which visual cues in the dog's view caused its behaviour (its ``causal attention''), tested in standard cognition paradigms and field trials. The authors released DogsView, a dataset of automatically annotated causal attention. The closest published work to inferring a dog's object of focus. 
+  \draftnote{Need to check out this dataset}
+\item \textbf{Pelgrim et~al.\ (2025)}~\cite{pelgrim2025walks}. \emph{Evaluating Dogs' Real-World Visual Environment and Attention}. Cognitive Science. \texttt{\small pelgrim2025walks} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2311.11988}{\textcolor{blue}{arXiv}}, \href{https://doi.org/10.1111/cogs.70080}{\textcolor{blue}{publisher (open access)}}\newline
+  Head-mounted eye tracking on 11 dogs walking outdoors gave 11,698 gazes. Computer vision classified what each gaze landed on: buses, plants, people and pavement drew the most looks, with large individual differences.
+\end{enumerate}
+
+\subsubsection*{Recognizing a dog's alert or signal automatically (8)}
+Systems that detect when a dog performs a trained alert or a deliberate signal, from body-worn sensors or from video. They add to the collar gestures and search-and-rescue wearables already listed \cite{valentin2016gestures,kasnesis2022sar,ide2021rescue}. Detecting the alert tells a robot \emph{when} the dog has found something. Combined with the dog's position and orientation, it says \emph{where}.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 8 papers using each): working / assistance / rescue dog (8), wearable / collar / vest (7), accelerometer / IMU / motion sensor (5), machine learning (4), alert / signalling (3), posture (3), gesture (2), video / keypoints (2).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{}) AND (\textquotedbl{}alert\textquotedbl{} OR \textquotedbl{}signal\textquotedbl{} OR \textquotedbl{}indication\textquotedbl{} OR \textquotedbl{}gesture\textquotedbl{} OR \textquotedbl{}posture\textquotedbl{}) AND (\textquotedbl{}accelerometer\textquotedbl{} OR \textquotedbl{}IMU\textquotedbl{} OR \textquotedbl{}wearable\textquotedbl{} OR \textquotedbl{}pose estimation\textquotedbl{} OR \textquotedbl{}keypoint\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{189}
+\item \textbf{Ribeiro et~al.\ (2009)}~\cite{ribeiro2009canine}. \emph{Canine Pose Estimation: A Computing for Public Safety Solution}. 2009 Canadian Conference on Computer and Robot Vision. \texttt{\small ribeiro2009canine} \textperiodcentered{} Full text: \href{https://hdl.handle.net/20.500.15003/890}{\textcolor{blue}{repository copy (TMUshare)}}\newline
+  Body-worn accelerometers estimated the posture of urban search-and-rescue dogs in a disaster simulation and showed it live on a laptop. Some poses were recognized reliably, others not.
+\item \textbf{Jackson et~al.\ (2013)}~\cite{jackson2013fido}. \emph{FIDO - facilitating interactions for dogs with occupations}. Proceedings of the 2013 International Symposium on Wearable Computers. \texttt{\small jackson2013fido} \textperiodcentered{} Full text: \href{http://hdl.handle.net/1853/52140}{\textcolor{blue}{repository copy (SMARTech Repository)}}\newline
+  Sensors built into assistance-dog vests that a dog activates by biting, tugging or a nose gesture; three dogs activated them reliably on command. A way for a dog to report a find deliberately instead of leaving it to interpretation.
+\item \textbf{Valentin et~al.\ (2015)}~\cite{valentin2015head}. \emph{Towards a canine-human communication system based on head gestures}. Proceedings of the 12th International Conference on Advances in Computer Entertainment Technology. \texttt{\small valentin2015head} \textperiodcentered{} Full text: \href{http://hdl.handle.net/1853/54527}{\textcolor{blue}{repository copy (SMARTech Repository)}}\newline
+  Four head gestures that working dogs can perform on cue, detected by a collar motion sensor and voiced as messages by a phone, tested indoors and in two outdoor working scenarios.
+\item \textbf{Zeagler et~al.\ (2016)}~\cite{zeagler2016sar}. \emph{Search and rescue}. Proceedings of the Third International Conference on Animal-Computer Interaction. \texttt{\small zeagler2016sar}\newline
+  A wearable for search-and-rescue dogs that communicates with the handler's phone, designed with K9 search-and-rescue experts and evaluated with feedback from three of them.
+\item \textbf{Marcato et~al.\ (2023)}~\cite{marcato2023posture}. \emph{Machine learning based canine posture estimation using inertial data}. PLOS One. \texttt{\small marcato2023posture} \textperiodcentered{} Full text: \href{https://doi.org/10.1371/journal.pone.0286311}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10284380/}{\textcolor{blue}{PubMed Central}}\newline
+  IMUs on the chest, back and neck classified standing, sitting, lying, walking and body shakes in trainee assistance dogs (F1-macro 0.83). Detection dogs often indicate by sitting or lying, so posture recognition is one building block. The data and code are public.
+\item \textbf{Raju et~al.\ (2023)}~\cite{raju2023signalling}. \emph{Automatic Detection of Signalling Behaviour from Assistance Dogs as they Forecast the Onset of Epileptic Seizures in Humans}. Proceedings of the 38th ACM/SIGAPP Symposium on Applied Computing. \texttt{\small raju2023signalling} \textperiodcentered{} Full text: \href{https://doi.org/10.1145/3555776.3577656}{\textcolor{blue}{publisher (open access)}}, \href{https://arxiv.org/abs/2303.06407}{\textcolor{blue}{arXiv}}\newline
+  Collar accelerometer data from 11 trained dogs over 107 days, with machine learning that separates a dog's seizure-alert signalling from its routine behaviour.
+\item \textbf{Brady et~al.\ (2025)}~\cite{brady2025collar}. \emph{Development and Validation of an IMU Sensor-Based Behaviour-Alert Detection Collar for Assistance Dogs: A Proof-of-Concept Study}. Animals. \texttt{\small brady2025collar} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/ani15213081}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12607429/}{\textcolor{blue}{PubMed Central}}\newline
+  A collar IMU recognized a trained alert (two rapid spins) in 135 alerts from six dogs. A random forest reached 92\% accuracy (F1 0.65) when tested on dogs it hadn't seen.
+\item \textbf{{\"O}z (2026)}~\cite{oz2026police}. \emph{Application of AI in Police Dog Training}. Master's thesis, Lule{\aa} University of Technology. \texttt{\small oz2026police} \textperiodcentered{} Full text: \href{https://www.diva-portal.org/smash/get/diva2:2068105/FULLTEXT01.pdf}{\textcolor{blue}{DiVA (Lule{\aa} University of Technology)}}\newline
+  A master's thesis on police-dog training: 360-degree video of dogs was converted to keypoints, and LSTM and transformer models labeled when a dog alerted its handler to a spot in a room (116 usable videos). The author concludes it should work with more time and data. The closest work found to recognizing indications from a camera.
+  \draftnote{Very similar to our idea. Not sure the 360 video will transfer well unless we get out own 360 camera for this. May need to supplement their findings. Need to check of their dataset is public}
+\end{enumerate}
+
+\subsubsection*{Dogs, cameras and robots searching together (4)}
+Systems in which a dog's search is relayed to people or machines, the setting the robot would work in. They add to dog-carried robots and handler AR already listed \cite{tran2010canine,wilchek2025khait,bozkurt2014cyber}.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 4 papers using each): search and rescue (4), image recognition / deep learning (3), robot (2), camera / video (2), tracking / GNSS (2), handler / human team (2), drone / aerial (1).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}search and rescue\textquotedbl{} OR \textquotedbl{}detection\textquotedbl{} OR \textquotedbl{}working\textquotedbl{}) AND (\textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}canine\textquotedbl{}) AND (\textquotedbl{}robot*\textquotedbl{} OR \textquotedbl{}camera\textquotedbl{} OR \textquotedbl{}drone\textquotedbl{} OR \textquotedbl{}image recognition\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{197}
+\item \textbf{Bosch et~al.\ (2012)}~\cite{bosch2012robotdog}. \emph{Robot-Dog -- Human Interaction in Urban Search and Rescue Scenarios - Improving the Efficiency of Rescue Teams in Hazardous Environments}. Proceedings of the 9th International Conference on Informatics in Control, Automation and Robotics. \texttt{\small bosch2012robotdog} \textperiodcentered{} Full text: \href{https://www.scitepress.org/Papers/2012/41174/41174.pdf}{\textcolor{blue}{SciTePress}}, \href{https://doi.org/10.5220/0004117403660371}{\textcolor{blue}{publisher (open access)}}\newline
+  Proposes a robot--dog--human rescue team in which a robot localizes and tracks the dog, recognizes its poses and actions, and relays what the dog finds, so people can stay back from danger. A concept paper rather than a working system.
+\item \textbf{Arnold et~al.\ (2019)}~\cite{arnold2019image}. \emph{An image recognition system aimed at search activities using cyber search and rescue dogs}. Journal of Field Robotics. \texttt{\small arnold2019image}\newline
+  Image recognition for video from the Cyber-Enhanced Canine Suit worn by search-and-rescue dogs. It learns new targets, such as a missing person's belongings, from little data, can search footage already seen, and plots detections on a map.
+\item \textbf{Ohno et~al.\ (2019)}~\cite{ohno2019rescuecanine}. \emph{Cyber-Enhanced Rescue Canine}. Disaster Robotics. \texttt{\small ohno2019rescuecanine}\newline
+  An overview of the Cyber-Enhanced Rescue Canine programme: a suit with a camera, IMUs and GNSS that streams a search dog's view, track and behaviour to responders.
+  \draftnote{No abstract was available online, so this note is written from the project's pages. Add the details from the chapter.}
+\item \textbf{Foster et~al.\ (2022)}~\cite{foster2022monitoring}. \emph{Preliminary Evaluation of a System with On-Body and Aerial Sensors for Monitoring Working Dogs}. Sensors. \texttt{\small foster2022monitoring} \textperiodcentered{} Full text: \href{https://doi.org/10.3390/s22197631}{\textcolor{blue}{publisher (open access)}}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9572382/}{\textcolor{blue}{PubMed Central}}\newline
+  Two dogs on scent-detection tasks wore a harness logging heart rate, activity and skin temperature while a drone tracked them with a deep-learning tracker. Heart rate tended to rise right after a target was found.
+\end{enumerate}
+
+\subsubsection*{Gaze-target estimation borrowed from other species (3)}
+Methods that estimate where a person or animal is looking from ordinary video. None has been applied to dogs. They are the most direct starting point for a camera that infers what a dog is attending to.
+\par\smallskip\noindent\textbf{Keywords} (number of the group's 3 papers using each): head pose / orientation (3), dataset / benchmark (3), gaze target (2), attention (2), video (2), transfer learning / pretrained encoder (2).
+
+{\raggedright\noindent\textbf{Search string:} {\small\ttfamily (\textquotedbl{}gaze target\textquotedbl{} OR \textquotedbl{}gaze following\textquotedbl{} OR \textquotedbl{}head pose\textquotedbl{} OR \textquotedbl{}head orientation\textquotedbl{}) AND (\textquotedbl{}animal\textquotedbl{} OR \textquotedbl{}primate\textquotedbl{} OR \textquotedbl{}dog\textquotedbl{} OR \textquotedbl{}video\textquotedbl{})}\par}
+
+\begin{enumerate}
+\setcounter{enumi}{201}
+\item \textbf{Chong et~al.\ (2020)}~\cite{chong2020attended}. \emph{Detecting Attended Visual Targets in Video}. 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small chong2020attended} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2003.02501}{\textcolor{blue}{arXiv}}\newline
+  Predicts where each person in a video is looking, including when the target is out of frame, and introduces the VideoAttentionTarget dataset. A template for estimating a dog's attended target from head and scene features.
+\item \textbf{Ryan et~al.\ (2025)}~\cite{ryan2025gazelle}. \emph{Gaze-LLE: Gaze Target Estimation via Large-Scale Learned Encoders}. 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). \texttt{\small ryan2025gazelle} \textperiodcentered{} Full text: \href{https://arxiv.org/abs/2412.09586}{\textcolor{blue}{arXiv}}\newline
+  Gaze-target estimation from a frozen DINOv2 encoder plus a prompt marking the person's head, decoded by a small module; state of the art on several gaze benchmarks. DINOv2 is one of the frozen feature sets our emotion track already uses.
+\item \textbf{Bethell et~al.\ (2022)}~\cite{bethell2022headpose}. \emph{A deep transfer learning model for head pose estimation in rhesus macaques during cognitive tasks: Towards a nonrestraint noninvasive 3Rs approach}. Applied Animal Behaviour Science. \texttt{\small bethell2022headpose} \textperiodcentered{} Full text: \href{https://doi.org/10.1016/j.applanim.2022.105708}{\textcolor{blue}{publisher (open access)}}\newline
+  A transfer-learning classifier for the head pose (left, centre, right) of unrestrained rhesus macaques, up to 93\% accurate on 8,135 images from 26 monkeys, with head orientation used as a measure of attention.
+\end{enumerate}
+
+\subsection*{Considered and left out}
+These came up often in the search but were left out to stay within 100, or because
+they aren't about dogs. Any could be swapped in:
+\begin{itemize}
+  \item \textbf{Animal behaviour tools:} DeepLabCut (Mathis et~al.\ 2018),
+    DeepPoseKit (Graving et~al.\ 2019).
+  \item \textbf{Emotion theory and other species:} the animal-emotion framework of
+    Mendl et~al.\ (2010); facial pain scales for cats, horses and sheep.
+  \item \textbf{More ethorobotics:} Konok et~al.\ 2018 (``Should we love robots?'');
+    G\'acsi et~al.\ 2016 (dog-inspired robot behaviour); Riddoch et~al.\ 2022
+    (dog-bonding behaviours on a robot).
+  \item \textbf{Children with robot dogs:} studies of children with robot versus real
+    dogs (Kahn et~al.\ 2006; Melson et~al.\ 2009).
+  \item \textbf{Recent dog-emotion computer vision:} Kopczy\'nski et~al.\ 2026 (\emph{Sci Rep}); Hern\'andez-Vanegas
+    et~al.\ 2026 (3D CNNs).
+  \item \textbf{Set aside in the dataset review:} Animal Kingdom (only 31 dog clips)
+    and Animal-Bench (repackages other datasets).
+\end{itemize}
+\endgroup
+
+\draftnote{
+Additional notes
+\begin{enumerate}
+    \item Look into papers for finding (and recognizing) the dog's area of focus, e.g. when the dog is trying to get a particular toy, or a hunting dog pointing at prey
+    \begin{enumerate}
+        \item Specifically, this ties into the gaze detection, but also has to take into account that a dog may not be looking directly at what it wants. They do find stuff by smell
+    \end{enumerate}
+\end{enumerate}
+}
+
+\draftnote{Note 1 is followed up in ``Follow-up, 2026-11-22: recognizing what a dog is focused on or indicating'' above (items 171--204).}
+
+\draftnote{We want to advance the communication or the teaming between robots and dogs. The two components are dog understanding robot and machine understanding dog. \\
+Machine understanding dog - understanding pose, dog is sitting, emotion, action, etc. Classifying posture, understanding barking. This can be computer image, sound, video. Check subsections underneath this umbrella. Then the question---does it do something after understanding something. Image, sound, video---dog's body and face. Compare emotion and action. Possibly compare available datasets (more recent), pilot efforts (no large datasets). 
+\\ Can have sections for chronology, countries, companies, major contributors/researchers (just ideas)}
+\draftnote{Machine understanding dog:
+\begin{enumerate}
+    \item Image, sound, video (Tim)
+    \item Body, face (Charles)
+    \item action, emotion (Charles)
+    \item Available datasets (most recent), pilot efforts (Hector)
+\end{enumerate}}
+\draftnote{Dogs understanding machines: 
+\begin{enumerate}
+    \item Sound, smell, sight (Spencer)
+    \item input: Images (such as a TV), interactibles (such as a button), speakers, toys (roomba) (Dawud)
+    \item Responses: barking, behaviour, touching buttons (Abhi)
+    \item Feelings: something (spyke, just an acknowledgment of the machine), play, fear (Abhi)
+    \item Animal instinct vs. domestication
+\end{enumerate}
+Assume timeline of Dec 9th $\rightarrow$ Dec 23rd}
+
+% Only when this file is compiled on its own; main.tex has its own reference list.
+\ifSubfilesClassLoaded{%
+  \bibliographystyle{plainnat}
+  \bibliography{references}}{}
+
+\end{document}

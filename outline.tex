@@ -1,0 +1,360 @@
+% The original outline of the paper, with its drafting notes. It was the first part
+% of main.tex until 2026-12-15. It compiles on its own (open it in Overleaf and
+% press Recompile), using main.tex's preamble, and isn't part of main.tex's PDF.
+\documentclass[main]{subfiles}
+
+\begin{document}
+
+\ifSubfilesClassLoaded{\maketitle}{}
+
+\begin{abstract}
+\draftnote{At most 200 words, unstructured, with no references (both journals).
+\emph{Scientific Reports} wants a general introduction to the topic followed by a
+brief, non-technical summary of the main results and their implications.}
+\end{abstract}
+
+\draftnote{%
+\section*{Drafting notes}
+
+\textbf{Why this is drafted as an article rather than a review} The target journal is
+\emph{Scientific Reports}, with \emph{Nature Communications} as the alternative.
+Neither accepts an unsolicited review or survey.
+\begin{itemize}
+  \item \emph{Scientific Reports} ``publishes original research in two formats:
+  Article and Registered Report''.
+  \item \emph{Nature Communications} ``publishes original research in one format,
+  Articles''. Its Reviews are commissioned, and ``unpublished primary research data
+  are not permitted in Reviews'', which would rule out our benchmarks.
+\end{itemize}
+So this paper is an Article: a systematic review of the public dog datasets plus
+our cross-dataset benchmarks. The benchmarks are the original results that make it
+eligible.
+
+\textbf{Templates.} The tags [T1]--[T3] in the notes below say which one a
+section follows.
+\begin{itemize}
+  \item[{[T1]}] Ye et al.~\cite{ye2024superanimal}, \emph{Nature Communications}
+  (2024). This is the template for the overall shape.
+  \begin{itemize}
+    \item It pools public animal datasets (including Stanford Dogs, AP-10K,
+    APT-36K and AnimalPose) and benchmarks on datasets held out of training, as
+    we do.
+    \item Results open with a short overview of the data, then the benchmarks.
+    The Discussion is short (about 370 words). Methods is long (``Datasets'',
+    ``Evaluation metrics'').
+    \item Per-dataset detail is in the Supplementary Information. The main text
+    has 4 figures and 2 tables.
+  \end{itemize}
+  \item[{[T2]}] Soffer et al., \emph{Scientific Reports} 11, 15814 (2021),
+  \url{https://doi.org/10.1038/s41598-021-95249-3}. This is the template for
+  fitting a systematic review into a \emph{Scientific Reports} Article.
+  \begin{itemize}
+    \item Its Methods cover search strategy, study selection, data extraction,
+    quality assessment and synthesis.
+    \item Its Results open with study selection and characteristics, with a
+    PRISMA flow diagram. Read ``study'' as ``dataset''.
+    \item It has 6 figures, 1 table and 42 references.
+    \item It's not in \texttt{references.bib}: it's a template, not something
+    this paper will cite.
+  \end{itemize}
+  \item[{[T3]}] Broom\'e et al.~\cite{broome2023going}, \emph{International
+  Journal of Computer Vision} (2023). The closest survey in topic, though not in
+  a target journal. We follow its summary table of the reviewed works and its
+  ``Best practice recommendations'' section (data imbalance, cross-validation,
+  domain transfer).
+\end{itemize}
+
+\textbf{Limits for a \emph{Scientific Reports} Article}
+(\url{https://www.nature.com/srep/author-instructions/submission-guidelines}).
+\begin{itemize}
+  \item Main text at most 4,500 words, not counting the Abstract, Methods,
+  References and figure legends. Ideally at most 11 typeset pages.
+  \item Title at most 20 words: one sentence stating the main message, with no
+  puns or idioms.
+  \item Abstract at most 200 words, unstructured, with no references.
+  \item At most 8 display items (figures plus tables). Legends at most 350 words
+  each.
+  \item About 60 references (``not strictly enforced''). No footnotes.
+  \item A Data availability statement is mandatory.
+  \item Suggested sections: Introduction, Results (with subheadings), Discussion
+  (without subheadings), Methods.
+\end{itemize}
+
+\textbf{Limits for a \emph{Nature Communications} Article}
+(\url{https://www.nature.com/ncomms/submit/article}).
+\begin{itemize}
+  \item Main text about 5,000 words. Methods typically under 3,000 words.
+  \item Title at most 15 words. Abstract at most 200 words, with no references.
+  \item At most 10 display items and at most 70 references.
+  \item The same section order. No presubmission enquiries.
+\end{itemize}
+Both journals print section headings unnumbered. Switch to the journal's LaTeX
+template at submission; the numbering here is only for drafting.
+
+\textbf{Display-item plan} (at most 8 for \emph{Scientific Reports}).
+\begin{itemize}
+  \item Fig.~1: a flow diagram of the datasets found, screened, included and
+  downloaded [T2].
+  \item Table~1: the included datasets, with task, size, annotation, where the
+  labels come from, licence and access [T3, Table~1].
+  \item Fig.~2: an overview of what the datasets cover, by task [T1, Fig.~1].
+  \item Figs~3--6, or one combined figure plus a table: the four benchmark
+  tracks.
+  \item The remaining one or two items are spare.
+\end{itemize}
+
+\textbf{Where the material comes from} (paths relative to the RobotDogCV
+repository root).
+\begin{itemize}
+  \item \texttt{research/report/report.md}: the combined report. Its sections
+  are 1 summary, 2 track leaderboards, 3 dataset scorecards, 4 findings and
+  5 gaps.
+  \item \texttt{research/dataset\_review.py}: verified dataset facts, with
+  sources.
+  \item \texttt{research/results/<track>/}: each benchmark track's
+  \texttt{report.md} and \texttt{metrics.json}.
+  \item \texttt{docs/datasets.md} and \texttt{docs/benchmarks.md}.
+\end{itemize}
+
+\textbf{How the first outline maps onto this one.}
+\begin{itemize}
+  \item ``Scope and review method'' $\rightarrow$ Methods.
+  \item ``Public dog datasets'' $\rightarrow$ the first Results subsection,
+  Table~1, and the scorecards in the Supplementary Information.
+  \item ``Cross-dataset benchmarks'' $\rightarrow$ one Results subsection per
+  track.
+  \item ``Gaps and open problems'' $\rightarrow$ the last Results subsection.
+  \item ``Findings'' and ``Conclusion'' $\rightarrow$ Discussion.
+\end{itemize}
+}
+
+\section{Introduction}
+\label{sec:intro}
+\draftnote{Referenced background, about 1,000 words as in [T1]. Roughly one
+paragraph each:
+\begin{itemize}
+  \item why a robot needs to read a dog's pose, behaviour and emotional state
+  from its own cameras;
+  \item which public datasets exist and how they were made;
+  \item what is unknown: whether a model trained on one dataset works on
+  another, or from a robot's viewpoint;
+  \item what we did: a systematic review, plus cross-dataset benchmarks in four
+  tracks;
+  \item the main findings (\texttt{report.md} section~1). Nature-family
+  introductions end by stating them.
+\end{itemize}
+Dog--robot interaction studies from the team's literature folder, for the
+motivating paragraph:
+\begin{itemize}
+  \item AIBO compared with real dogs, as seen by dogs~\cite{kubinyi2004social}
+  and by people~\cite{kerepesi2006behavioural,klumpe2025social};
+  \item the ELTE Family Dog Project's studies of dogs with interactive
+  robots~\cite{lakatos2014sensing,capitain2023influence,abdai2025jealous,abdai2025timing};
+  \item how dogs respond to a robot's voice and commands~\cite{qin2020dogsit,morovitz2017animal};
+  \item robots modelled on dogs or working alongside
+  them~\cite{kaplan2002robotic,nguyen2008bioinspired,tran2010canine,devisser2022designing}.
+\end{itemize}
+Three of these (the ELTE studies from 2023 and 2025) and three of the dog
+computer-vision papers below appeared in \emph{Scientific Reports}, which
+supports it as the venue.}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{The public dog datasets}
+\label{sec:landscape}
+\draftnote{This follows [T2] ``Study selection and characteristics'' and [T1]
+``Animal pose data''.
+\begin{itemize}
+  \item Say how many datasets were found, screened and included (Fig.~1), and
+  what they cover (Table~1, Fig.~2).
+  \item Keep it short: the per-dataset scorecards (\texttt{report.md}
+  section~3) go in the Supplementary Information.
+  \item The run-in headings below keep the first outline's groups for drafting,
+  and may become plain paragraphs.
+\end{itemize}}
+
+\paragraph{Pose and keypoints.}
+\label{sec:datasets-pose}
+
+\paragraph{Behaviour and activity.}
+\label{sec:datasets-behavior}
+
+\paragraph{Emotion and facial expression.}
+\label{sec:datasets-emotion}
+
+\paragraph{Detection, breed and segmentation.}
+\label{sec:datasets-detection}
+
+\paragraph{Synthetic and 3D.}
+\label{sec:datasets-synthetic}
+
+\subsection{Pose}
+\label{sec:bench-pose}
+\draftnote{Sources: \texttt{research/results/pose\_benchmark/}, and
+\texttt{report.md} section~2, ``Pose''. The design is in
+\texttt{docs/benchmarks.md}. [T1]~\cite{ye2024superanimal} reports results on
+datasets held out of training, both zero-shot and after fine-tuning; same idea
+here.}
+
+\subsection{Behaviour}
+\label{sec:bench-behavior}
+\draftnote{Sources: \texttt{research/results/behavior\_benchmark/} and
+\texttt{tigdog\_pose\_behavior/}, and \texttt{report.md} section~2,
+``Behavior''.}
+
+\subsection{Emotion}
+\label{sec:bench-emotion}
+\draftnote{Sources: \texttt{research/results/emotion\_benchmark/} and
+\texttt{emotion\_transfer/}, and \texttt{report.md} section~2, ``Emotion''.
+
+Published results on the same test data to compare against. The protocols
+differ, so compare with care.
+\begin{itemize}
+  \item Boneh-Shitrit et al.~\cite{bonehshitrit2022explainable}, using the full
+  Labrador set filmed by Bremhorst et al.~\cite{bremhorst2019differences}
+  (29 dogs; leave-one-dog-out).
+  \begin{itemize}
+    \item A self-supervised (DINO) ViT scores 0.89 accuracy per video and 0.85
+    per frame.
+    \item DogFACS-based classifiers score 0.71--0.72.
+    \item Their deep-learning section says the models were trained ``on the
+    whole dataset''. Check that 0.89 is also leave-one-dog-out before comparing.
+  \end{itemize}
+  \item Martvel et al.~\cite{martvel2025lvlm} released the public LRc subset.
+  \begin{itemize}
+    \item Vision-language models used without training score near chance on it
+    (none above 0.6 accuracy).
+    \item On the Kaggle ``Dog Emotion'' set (our \texttt{kaggle-balico}) they do
+    better, but background-swap experiments show that comes from background and
+    breed.
+  \end{itemize}
+  \item Martvel et al.~\cite{martvel2025dogflw}, the DogFLW landmarks.
+  \begin{itemize}
+    \item Their best NME is 6.52 on 480 test faces. Ours is 6.45 on the released
+    480-face test set, which comes with 603 more training images than the paper
+    describes.
+    \item Their landmark-based emotion classifier reaches 0.76 accuracy on the
+    Labrador videos.
+  \end{itemize}
+\end{itemize}}
+
+\subsection{Detection}
+\label{sec:bench-detection}
+\draftnote{Sources: \texttt{research/results/detection\_benchmark/}, and
+\texttt{report.md} section~2, ``Detection''.}
+
+\subsection{Gaps in the public data}
+\label{sec:gaps}
+\draftnote{Source: \texttt{report.md} section~5.
+\begin{itemize}
+  \item What no public dataset covers, such as a robot's viewpoint, and the
+  in-house test set that fills the gap.
+  \item The closest public data to a robot's viewpoint may be
+  InterPet4D~\cite{peng2026interpet4d}. It records dogs during people's
+  commands, with a camera worn by the person and 3D dog keypoints. Its video
+  and full annotations are promised only ``upon publication''
+  (\texttt{research/dataset\_review.py}).
+\end{itemize}}
+
+\section{Discussion}
+\label{sec:discussion}
+\draftnote{No subheadings (both journals). Cover, in order:
+\begin{itemize}
+  \item the findings (\texttt{report.md} section~4) and which data to use for
+  what (section~1);
+  \item recommendations for building and evaluating dog datasets, in the manner
+  of [T3]~\cite{broome2023going} section~5: split by dog rather than by frame,
+  check where the labels come from, and test across datasets;
+  \item the limitations of this review;
+  \item what a robot-centred dataset would need.
+\end{itemize}}
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Dataset search and inclusion}
+\label{sec:search}
+\draftnote{This follows [T2] ``Search strategy'' and ``Study selection''. Give
+the sources searched, the search terms and dates, the inclusion and exclusion
+criteria, and the counts at each stage (Fig.~1). Reviewers will expect PRISMA
+as the reporting standard.}
+
+\subsection{Data extraction and verification}
+\label{sec:extraction}
+\draftnote{This follows [T2] ``Data extraction'' and ``Quality assessment and
+risk of bias''. Describe:
+\begin{itemize}
+  \item what was recorded for each dataset (\texttt{research/dataset\_review.py});
+  \item how each fact was checked against primary sources: the paper, the
+  dataset page, the repository and the data itself;
+  \item how licences and access were checked.
+\end{itemize}}
+
+\subsection{Dataset preparation}
+\label{sec:preparation}
+\draftnote{This follows [T1] ``Datasets'' and ``Panoptic pose estimation''.
+Describe:
+\begin{itemize}
+  \item the download (\texttt{robotdogcv/datasets});
+  \item the conversion to common formats, which keeps each dataset's own
+  keypoints;
+  \item the mapping onto shared labels across datasets
+  (\texttt{docs/datasets.md}, \texttt{docs/benchmarks.md}).
+\end{itemize}}
+
+\subsection{Benchmark protocols}
+\label{sec:protocols}
+\draftnote{This follows [T1] ``Benchmarking''. For each track: the training
+sets, test sets, held-out sources, models and training recipe
+(\texttt{docs/benchmarks.md}).}
+
+\subsection{Evaluation metrics and statistics}
+\label{sec:metrics}
+\draftnote{This follows [T1] ``Evaluation metrics''. For every statistical
+test, \emph{Scientific Reports} requires the test's name, $n$, $\alpha$, whether
+it is one- or two-tailed, and the exact $P$ value.}
+
+\section*{Data availability}
+\draftnote{Mandatory in \emph{Scientific Reports}, placed at the end of the main
+text and before the references. Say where each public dataset can be obtained
+(we don't redistribute them), and what of ours can be shared: converted
+annotations, results, and the RobotDogCV code.}
+
+% Only when this file is compiled on its own; main.tex has its own reference list.
+\ifSubfilesClassLoaded{%
+  \bibliographystyle{plainnat}
+  \bibliography{references}}{}
+
+\section*{Acknowledgements}
+
+\section*{Author contributions}
+
+\section*{Competing interests}
+\draftnote{\emph{Scientific Reports} files this under ``Additional
+information''.}
+
+\draftnote{In the submitted file, figure legends (at most 350 words each) and
+tables (at most one page each) come after this. The Supplementary Information
+holds the full dataset scorecards (\texttt{report.md} section~3) and per-track
+details.}
+
+\draftnote{
+Other Notes
+\begin{enumerate}
+    \item Important to include our insights, such as gaze tracking and gestures composed to sequences of motions. Need to explain why this is lacking in the current datasets, or which datasets we can use for either of these. Limitations of each dataset and what they do well
+    \item Probably need a big table to list out the metrics on everything
+    \item Table could explain which dataset is suited for which task, e.g. if you need to do gaze tracking, use dataset A, etc.
+    \item Write down all the questions we had when we started to initialize the project 
+    \item As an example, we may want to mark a dataset with a lot of video as "high use" for anything doing motion tracking
+    \item Can use keywords to search through all related work on papers. Can ask ai to look for references of the references on the papers
+    \item Separate datasets from papers, since some datasets don't come from papers
+    \item Check in existing papers, see where any of these datasets and methods have already been applied to real dogs (or synthetic dogs)
+    \item Subclusters of sections that require a table or diagram, and offer that up to others
+    \item Gamut from very synthetic to very applied
+    \item Possibly add an additional section with animals other than dogs
+    \item 
+\end{enumerate}
+}
+
+\end{document}
