@@ -1,0 +1,59 @@
+% The paper. This file holds the preamble and pulls in the sections being written,
+% one file each in Subsections/.
+%
+% Two more documents sit next to it. They use this file's preamble but aren't
+% part of its PDF, which keeps it quick to compile:
+%   outline.tex            the original outline, with its drafting notes
+%   literature_review.tex  the annotated review of about 200 papers
+% To see one, open it in Overleaf and press Recompile. To put one back into this
+% PDF, uncomment its \subfile line below.
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float} % for [H] table placement
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amssymb}
+\usepackage[normalem]{ulem}   % \sout{...} for strikeout
+\usepackage{subfiles}         % lets outline.tex and literature_review.tex compile on their own
+
+\graphicspath{{figures/}}
+
+% Drafting notes: the red text in the PDF. Each note says where a section's
+% material comes from and which published paper the section is modelled on.
+% Change \shownotestrue to \shownotesfalse to hide every note at once.
+% References cited only inside notes then drop out of the bibliography too.
+\newif\ifshownotes
+\shownotestrue
+\newcommand{\draftnote}[1]{\ifshownotes{\color{red}\sloppy#1\par}\fi}
+
+% This respects the existing \ifshownotes switch
+\newcommand{\dawud}[1]{\ifshownotes
+    \textcolor{blue}{[Dawud: #1]}\fi}
+
+\title{Dogs Datasets Survey}
+\author{TBD}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Section Drafts}
+\input{Subsections/Dog Understanding Machine/Input}
+\input{Subsections/Machine Understanding Dog/Image,Sound,Video}
+\input{Subsections/Machine Understanding Dog/Body,Face}
+\input{Subsections/Machine Understanding Dog/Action,Emotion}
+
+% \subfile{outline}
+% \subfile{literature_review}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
