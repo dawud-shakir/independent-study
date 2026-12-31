@@ -1,0 +1,3 @@
+[submodule "dog-robot-research/RobotDogCV"]
+	path = dog-robot-research/RobotDogCV
+	url = git@github.com:dawud-shakir/RobotDogCV.git
